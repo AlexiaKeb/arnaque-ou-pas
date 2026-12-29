@@ -18,8 +18,12 @@ Pages : `presentation/`, `mentions-legales/`, `confidentialite/`, `cgu/`, `404.h
 
 La fenêtre Agent Estimation tient sur une ligne, entre `<!--PUB-->` et `<!--/PUB-->`. `window.aePubCan` la bloque sur un avis, un appel et « J'ai payé ». Pour la voir : ajouter `?pub` à l'adresse.
 
+## Fiches par arnaque
+
+Le texte est dans `outils-fiches.py`. Après une modification : `python3 outils-fiches.py`. Pas de fenêtre Agent Estimation sur ces pages : on peut y arriver juste après s'être fait avoir.
+
 ## Au changement de nom de domaine
 
 1. Settings > Pages > domaine, puis la zone DNS.
 2. Remplacer `https://alexiakeb.github.io/arnaque-ou-pas/` par la nouvelle adresse dans tous les fichiers, et l'ajouter à `SITE_HOTES` dans `config.js`.
-3. Retirer `<meta name="robots" content="noindex">` (sauf `404.html` et `admin/`), puis déclarer `sitemap.xml` dans la Search Console.
+3. Retirer `<meta name="robots" content="noindex">` (sauf `404.html` et `admin/`), relancer `python3 outils-fiches.py`, puis déclarer `sitemap.xml` dans la Search Console.

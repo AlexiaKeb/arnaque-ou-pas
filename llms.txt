@@ -4,6 +4,19 @@
 
 - [L'application](https://alexiakeb.github.io/arnaque-ou-pas/)
 - [Présentation et questions fréquentes](https://alexiakeb.github.io/arnaque-ou-pas/presentation/)
+- [Les arnaques courantes](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/)
+- [Le faux colis](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/faux-colis/)
+- [Le faux conseiller bancaire](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/faux-conseiller-bancaire/)
+- [« Maman, nouveau numéro »](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/maman-nouveau-numero/)
+- [Le vote qui pirate WhatsApp](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/vote-whatsapp-pirate/)
+- [La voix copiée par une IA](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/voix-clonee-ia/)
+- [La fausse amende](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/fausse-amende/)
+- [La carte Vitale, le CPF](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/fausse-carte-vitale-cpf/)
+- [Le faux acheteur](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/faux-acheteur-vinted-leboncoin/)
+- [Le placement miracle](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/faux-placement-crypto/)
+- [L'arnaque amoureuse](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/arnaque-sentimentale/)
+- [Le faux dépanneur](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/faux-support-informatique/)
+- [Le chantage à la webcam](https://alexiakeb.github.io/arnaque-ou-pas/arnaques/chantage-webcam/)
 - [Confidentialité](https://alexiakeb.github.io/arnaque-ou-pas/confidentialite/)
 
 Le pourcentage est une estimation selon des signes repérés, pas une certitude.
