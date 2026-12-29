@@ -1,0 +1,9 @@
+# Arnaque ou pas ?
+
+> Application web gratuite, en français, qui estime le risque qu'un SMS, un mail ou un appel soit une arnaque, et dit quoi faire. Les messages et les captures d'écran sont lus sur l'appareil et ne sont pas envoyés.
+
+- [L'application](https://alexiakeb.github.io/arnaque-ou-pas/)
+- [Présentation et questions fréquentes](https://alexiakeb.github.io/arnaque-ou-pas/presentation/)
+- [Confidentialité](https://alexiakeb.github.io/arnaque-ou-pas/confidentialite/)
+
+Le pourcentage est une estimation selon des signes repérés, pas une certitude.

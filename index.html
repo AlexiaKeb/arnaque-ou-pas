@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arnaque ou pas ?</title>
-<meta name="description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte.">
-<meta property="og:title" content="Arnaque ou pas ?"><meta property="og:description" content="Un message bizarre ? Montrez-le, voyez le risque."><meta property="og:type" content="website"><meta property="og:url" content="https://alexiakeb.github.io/arnaque-ou-pas/"><meta property="og:image" content="https://alexiakeb.github.io/arnaque-ou-pas/apercu.png">
-<meta name="theme-color" content="#6ff0ae"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Arnaque ou pas">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arnaque ou pas ?</title><meta name="description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta name="robots" content="noindex">
+<link rel="canonical" href="https://alexiakeb.github.io/arnaque-ou-pas/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Arnaque ou pas ?"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://alexiakeb.github.io/arnaque-ou-pas/"><meta property="og:title" content="Arnaque ou pas ?"><meta property="og:description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta property="og:image" content="https://alexiakeb.github.io/arnaque-ou-pas/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6ff0ae"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arnaque ou pas"><link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format('woff2');font-weight:400 800;font-display:swap}
 :root{color-scheme:light;--k:#14120f;--bg:#6ff0ae;--x:0;--y:0}
 *{box-sizing:border-box;min-width:0}html{background:var(--bg);overflow-x:clip;transition:background .35s}#game{overflow-x:clip;margin:0 -20px;padding:0 20px}
 body{margin:0;color:var(--k);font:500 18px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
@@ -60,7 +61,7 @@ summary::after{content:"+";font-size:30px;font-weight:700;line-height:1}details[
 .q label{display:flex;gap:12px;align-items:center;min-height:50px;padding:6px 0;line-height:1.2;cursor:pointer}.q input{width:24px;height:24px;flex:none;accent-color:var(--k)}
 .b{border-radius:26px 26px 26px 6px;background:#fff;padding:16px 20px;font-size:21px;line-height:1.25;font-weight:700;width:fit-content;max-width:88%;margin:0 0 10px}.b.me{background:var(--k);color:#fff;border-radius:26px 26px 6px 26px;margin-left:auto}
 .nb{display:grid;gap:10px}.nb p{margin:0;background:#fff;border-radius:26px;padding:16px 20px}.nb b{display:block;font-size:42px;line-height:1;letter-spacing:-.03em;font-weight:800}
-.note{font-size:15px}
+.note{font-size:15px}.pied{display:flex;justify-content:center;gap:2px 14px;margin:8px 0 -10px;font-size:14px;white-space:nowrap}.pied a{padding:8px 0}
 /* étapes */
 #sos{display:grid;grid-template-columns:1fr 1fr}#sos button{border-radius:24px;min-height:82px;font-size:20px;padding:12px;font-weight:800}
 .step{background:#fff;border-radius:34px;padding:24px;min-height:270px;display:flex;flex-direction:column;gap:12px;animation:in .3s cubic-bezier(.2,1.4,.5,1)}.step h2{font-size:clamp(32px,9vw,42px);margin:0}.step p{margin:0;font-size:19px}.step .btn{margin-top:auto}
@@ -145,7 +146,7 @@ main{max-width:960px;position:relative;padding:10px 68px 10px 20px}.x{position:a
 <input type="file" id="img" accept="image/*" multiple aria-describedby="ocr"><div class="ring" id="ring"><label for="img"><span id="f0"></span><span class="btn k" id="go">Choisir une capture d'écran</span></label></div>
 <p id="ocr" role="status" hidden></p><progress id="bar" max="1" value="0" aria-label="Lecture de l'image" hidden></progress>
 <div class="acts"><a class="btn" href="#resultat" id="paste">Coller le texte</a><a class="btn" href="#resultat" id="last" hidden>Revoir l'avis</a><a class="btn" href="#resultat" id="demo">Voir un exemple</a></div>
-<nav class="tiles" aria-label="Autres aides"><a href="#appel" style="background:#ff6a55"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>On m'appelle</a><a href="#secours" style="background:#7cc8ff"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>J'ai payé</a><a href="#apprendre" style="background:#ffd23b"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Apprendre à les repérer</a></nav></main>
+<nav class="tiles" aria-label="Autres aides"><a href="#appel" style="background:#ff6a55"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>On m'appelle</a><a href="#secours" style="background:#7cc8ff"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>J'ai payé</a><a href="#apprendre" style="background:#ffd23b"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Apprendre à les repérer</a></nav><p class="pied"><a href="presentation/">À propos</a><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></main>
 
 <main id="v-apprendre" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><h1>Apprendre</h1>
 <nav class="tiles" aria-label="Apprendre"><a href="#jeu" style="background:#ff9d42"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Jouer : vrai ou faux message ?</a><a href="#arnaques" style="background:#ffd23b"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg>Les arnaques connues</a><a href="#voix" style="background:#c9aeff"><span class="wv" aria-hidden="true"><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:35%"></i></span>Ils imitent nos voix</a><a href="#donnees" style="background:#ffa3d6"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Il connaît mon RIB</a></nav></main>
@@ -192,6 +193,7 @@ main{max-width:960px;position:relative;padding:10px 68px 10px 20px}.x{position:a
 <main id="v-arnaques" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><h1>Déjà vu ?</h1><input type="search" id="search" aria-label="Rechercher une arnaque" placeholder="colis, banque, Vinted…"><div class="scroll" id="cats"></div><div class="deck" id="list" tabindex="0" aria-label="Cartes d'arnaques"></div><div class="pn"><button id="pv" aria-label="Précédente">←</button><b id="count" role="status"></b><button id="nx" aria-label="Suivante">→</button></div></main>
 
 <main id="v-jeu" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><div id="game" aria-live="polite"></div></main>
+<script src="config.js"></script><script src="compte.js"></script>
 <script>{
 const $=i=>document.getElementById(i),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ');
 // [id, question, grave ?, explication, motif cherché dans le texte sans accents]
@@ -368,7 +370,7 @@ const F=[['','Une amie m\'écrit.','<p class="b">Tu peux voter pour la fille d\'
 function hist(){const [m,t,h,d]=F[hi],end=hi==F.length-1;$('hist').innerHTML=`<div class="dots" aria-hidden="true">${F.map((_,i)=>`<i class="${i<=hi?'on':''}"></i>`).join('')}</div><p><b>Histoire vraie</b></p><div class="sm ${m=='alarm'?'a2':''}">${face(m)}</div><h1 class="ht">${t}</h1>${h}<p class="big">${d}</p>${end?'<a class="btn wide" href="#secours" data-wa>Ça m\'est arrivé aussi</a>':''}<div class="row">${hi?'<button data-i="-1">Retour</button>':''}${end?'<a class="btn k" style="flex:1" href="#jeu">Je m\'entraîne</a>':'<button class="k" style="flex:1" data-i="1">Et après ?</button>'}</div>`}
 $('hist').onclick=e=>{const i=+e.target.dataset.i;if(i){hi+=i;hist();scrollTo(0,0)}if('wa'in e.target.dataset)setTimeout(()=>{st.sos='wa';st.n=0;sos()},60)};
 const V=['verifier','bienvenue','apprendre','resultat','appel','donnees','secours','arnaques','jeu','voix','histoire'];let view='';
-function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];if(h=='secours'&&view&&view!=h){st.sos='';st.n=0;sos()}if(h=='resultat'&&view!=h)$('edit').open=!st.txt.trim();view=h;document.body.dataset.v=h;V.forEach(v=>$('v-'+v).hidden=v!=h);if(h!=V[0]&&$('bar').hidden)say('');if(h=='arnaques')pos();if(h=='histoire'){hi=0;hist()}scrollTo(0,0)}
+function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];if(h=='secours'&&view&&view!=h){st.sos='';st.n=0;sos()}if(h=='resultat'&&view!=h)$('edit').open=!st.txt.trim();view=h;document.body.dataset.v=h;V.forEach(v=>$('v-'+v).hidden=v!=h);if(h!=V[0]&&$('bar').hidden)say('');if(window.CNT){if(['jeu','arnaques','voix','histoire','donnees'].includes(h))CNT.add(['e_'+h]);}if(h=='arnaques')pos();if(h=='histoire'){hi=0;hist()}scrollTo(0,0)}
 addEventListener('hashchange',route);
 // Message vocal : lu par la voix du téléphone. Sans voix disponible, les barres et le texte s'animent quand même.
 const synth=window.speechSynthesis;let tick=0,utt=null;
@@ -392,6 +394,8 @@ const setT=t=>{st.txt=t;$('txt').value=t;$('low').hidden=true;scan();check()};
 $('txt').oninput=e=>{st.txt=e.target.value;scan();check()};
 $('paste').onclick=()=>{job++;say('');setT('');setTimeout(()=>$('txt').focus(),60)};
 $('clear').onclick=()=>{job++;say('');setT('');scrollTo(0,0);$('txt').focus()};
+// La fenêtre Agent Estimation ne s'affiche jamais sur un avis, un appel, « J'ai payé », ni pendant une lecture
+window.aePubCan=()=>['verifier','apprendre','jeu','arnaques'].includes(view)&&$('bar').hidden;
 $('demo').onclick=()=>{job++;say('');setT(EX[0]);st.ex=0;$('edit').open=false};
 $('ex').onclick=()=>{job++;say('');st.ex=(st.ex+1)%EX.length;setT(EX[st.ex]);$('edit').open=false;scrollTo(0,0)};
 // Lecture des captures : Tesseract tourne dans le navigateur, l'image ne quitte pas l'appareil.
@@ -436,5 +440,14 @@ $('search').oninput=e=>{st.s=e.target.value;list()};
 let vu=null;try{vu=localStorage.getItem('vu');localStorage.setItem('vu','1')}catch{}
 if(!location.hash&&!vu)history.replaceState(null,'','#bienvenue');
 const start=d=>{if(d&&d.ch){st={...D,...d};if(!d.o)st.g=st.sc=0,st.a=null,st.r=[]}$('txt').value=st.txt;$('search').value=st.s;check();list();sos();game();route()};
-start();const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?.(d=>{if(d&&d.ch)start(d)});
-}</script></body></html>
+if(location.hash=='#moi'&&window.CNT){CNT.moi();history.replaceState(null,'',location.pathname+'#verifier')}
+start();window.CNT&&CNT.visit();
+// Une vérification = +1, sans le message ni le résultat
+let cpt='';addEventListener('hashchange',()=>{verif()});addEventListener('pagehide',()=>verif());function verif(){if(!st.txt.trim()||EX.includes(st.txt)||st.txt==cpt)return;cpt=st.txt;window.CNT&&CNT.add(['k'])}
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?.(d=>{if(d&&d.ch)start(d)});
+}</script>
+<!--PUB-->
+<script src="https://chacunsapart-app.fr/ae/pub.js" data-source="arnaque-ou-pas" defer></script>
+<!--/PUB-->
+</body></html>
