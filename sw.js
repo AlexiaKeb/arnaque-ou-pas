@@ -1,5 +1,5 @@
 /* Hors connexion : l'appli reste utilisable. En ligne, on prend toujours la version du site ; la copie ne sert qu'en secours. */
-const V='aop-0c4fef62b4',FICHIERS=['./','config.js','compte.js','liste-amf.js','fonts/outfit.woff2','logo.svg','manifest.webmanifest'];
+const V='aop-cf02a51679',FICHIERS=['./','config.js','compte.js','liste-amf.js','fonts/outfit.woff2','logo.svg','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('aop-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

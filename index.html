@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-v="0c4fef62b4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="fr" data-v="cf02a51679"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arnaque ou pas ?</title><meta name="description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta name="robots" content="noindex">
 <link rel="canonical" href="https://alexiakeb.github.io/arnaque-ou-pas/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arnaque ou pas ?"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://alexiakeb.github.io/arnaque-ou-pas/"><meta property="og:title" content="Arnaque ou pas ?"><meta property="og:description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta property="og:image" content="https://alexiakeb.github.io/arnaque-ou-pas/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,8 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10
 button:active,.btn:active,.tiles a:active{transform:scale(.95)}
 .k{background:var(--k);color:#fff}.wide{width:100%;font-size:21px;min-height:64px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.x{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--k);margin:0 0 16px auto}
-.x::before{content:"";width:20px;height:20px;background:linear-gradient(45deg,#0000 44%,#fff 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,#fff 44% 56%,#0000 56%)}
+main .x{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--k);margin:0 0 16px auto}
+main .x::before{content:"";width:20px;height:20px;background:linear-gradient(45deg,#0000 44%,#fff 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,#fff 44% 56%,#0000 56%)}
 /* personnage */
 .face{display:block;width:100%;height:auto;overflow:visible}
 .pu{transform:translate(calc(var(--x)*13px),calc(var(--y)*13px));transition:transform .12s}
@@ -82,7 +82,7 @@ summary::after{content:"+";font-size:30px;font-weight:700;line-height:1}details[
 .pop{position:absolute;left:50%;top:90px;pointer-events:none}.pop i{position:absolute;width:14px;height:14px;border-radius:50%;opacity:0;animation:pop .8s ease-out}@keyframes pop{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--a),var(--b)) scale(.4)}}
 
 /* tout tient dans l'écran */
-.x{float:right;width:44px;height:44px;margin:0 0 8px 12px;position:relative;z-index:2}
+main .x{float:right;width:44px;height:44px;margin:0 0 8px 12px;position:relative;z-index:2}
 main{padding-top:12px;padding-bottom:16px}
 .sm{width:min(150px,38vw,20vh);width:min(150px,38vw,20svh)}
 h1{font-size:clamp(38px,min(14vw,9.5vh),80px);margin-bottom:10px}.ht{font-size:clamp(32px,min(10vw,7vh),52px)}
@@ -113,7 +113,7 @@ h1{font-size:clamp(38px,min(14vw,9.5vh),80px);margin-bottom:10px}.ht{font-size:c
 .bar{height:14px;border-radius:8px;background:#14120f30;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;border-radius:8px;background:var(--k);animation:bar .7s cubic-bezier(.2,.9,.3,1)}@keyframes bar{from{width:0}}
 #res .three{flex-wrap:nowrap;gap:8px}#res .three>*{flex:1 1 auto;padding:6px 10px;font-size:17px}
 .vd{display:flex;align-items:center;gap:14px;margin-bottom:12px}.vd .sm{flex:none;margin:0}#res .vd h1{margin:0}#res .vd .pc{display:block}.vd .pc small{display:block;font-size:22px;line-height:1.1;margin-top:4px}
-#v-verifier h1{font-size:clamp(28px,min(8.9vw,7.4vh),60px);padding:4px 46px 0}.sub{margin:4px auto 6px;max-width:19em;flex:none}
+#v-verifier h1{font-size:clamp(28px,min(8.9vw,7.4vh),60px);padding:4px 46px 0}main .sub{margin:4px auto 6px;max-width:19em;flex:none}
 .ring .btn{font-size:20px;padding:8px 22px}.acts{display:flex;gap:8px;margin:12px 0;flex:none}.acts .btn{flex:1;padding:6px 8px;min-height:50px;font-size:17px}
 #v-verifier .tiles a{justify-content:center}#v-verifier .tiles a:last-child{grid-column:1/-1}
 #v-apprendre .tiles{margin-top:18px}#v-apprendre .tiles a{min-height:min(150px,26vh);border:3px solid var(--k)}#v-apprendre .wv{flex:none;width:54px;height:32px}
@@ -127,13 +127,13 @@ h1{font-size:clamp(38px,min(14vw,9.5vh),80px);margin-bottom:10px}.ht{font-size:c
 /* s'adapte à chaque téléphone : fit() règle --z, puis deux colonnes quand l'écran est couché et bas */
 main{zoom:var(--z,1)}textarea,input[type=search]{font-size:max(18px,calc(16px/var(--z,1)))}
 @media(max-height:480px) and (min-aspect-ratio:5/4){
-main{max-width:960px;position:relative;padding:10px 68px 10px 20px}.x{position:absolute;right:14px;top:10px;float:none;margin:0}
+main{max-width:960px;position:relative;padding:10px 68px 10px 20px}main .x{position:absolute;right:14px;top:10px;float:none;margin:0}
 #v-resultat,#v-appel,#game,#hist,#steps,#pick{columns:2;column-gap:22px}#game{margin:0;padding:0}
 #v-resultat>*,#res>*,#v-appel>*,#game>*,.ans>*,#hist>*,#steps>*,#pick>*{break-inside:avoid}#res,.ans{break-inside:auto!important}
 .dots{column-span:all;padding-top:4px;margin-bottom:10px}.sm,#v-appel .sm,#res .sm{width:72px}h1,#v-appel h1,#res h1{font-size:38px}#res .pc{font-size:48px}.ht{font-size:32px}
 .step{min-height:0;padding:16px;gap:8px}.step h2{font-size:26px}.step p{font-size:17px}#steps>p{margin-bottom:8px}.qr{width:96px}#sos{margin-top:0;gap:7px}#sos button{min-height:46px;font-size:16px}#v-secours details{margin-top:8px}#v-secours summary{min-height:44px}
 #v-verifier{max-width:960px;min-height:0;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/6fr 5fr;column-gap:20px;padding:10px 18px}
-#v-verifier>*{grid-column:1}#v-verifier h1{font-size:33px;padding:0}#v-bienvenue{columns:2;column-gap:22px;padding-right:20px}#v-bienvenue>*{break-inside:avoid}#v-bienvenue .how{break-before:column;margin-top:0}.how{gap:6px;margin-bottom:8px}.how li{padding:6px 12px;font-size:19px}.how small{font-size:15px;margin-top:0}.how b{width:34px;height:34px}.sub{font-size:17px}#v-verifier .ring{height:100%}.acts{margin:8px 0 0}#v-verifier .tiles{grid-column:2;grid-row:1/6;grid-template-columns:1fr;align-self:center}#v-verifier .tiles a{min-height:60px;justify-content:flex-start}
+#v-verifier>*{grid-column:1}#v-verifier h1{font-size:33px;padding:0}#v-bienvenue{columns:2;column-gap:22px;padding-right:20px}#v-bienvenue>*{break-inside:avoid}#v-bienvenue .how{break-before:column;margin-top:0}.how{gap:6px;margin-bottom:8px}.how li{padding:6px 12px;font-size:19px}.how small{font-size:15px;margin-top:0}.how b{width:34px;height:34px}main .sub{font-size:17px}#v-verifier .ring{height:100%}.acts{margin:8px 0 0}#v-verifier .tiles{grid-column:2;grid-row:1/6;grid-template-columns:1fr;align-self:center}#v-verifier .tiles a{min-height:60px;justify-content:flex-start}
 .why{display:none}#v-apprendre .tiles{margin-top:8px}#v-apprendre .tiles a{min-height:96px}
 #v-arnaques{display:grid;grid-template-columns:2fr 3fr;grid-template-rows:auto auto auto 1fr;column-gap:20px}#v-arnaques>*{grid-column:1}#v-arnaques .x{grid-column:2}#v-arnaques .scroll{margin-inline:0;padding-inline:0}
 #v-arnaques .deck{grid-column:2;grid-row:1/5;margin:0;padding:0}.card{flex-basis:100%;min-height:0;padding:16px}.pn{align-self:end}}
