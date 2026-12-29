@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="fr" data-v="0c4fef62b4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arnaque ou pas ?</title><meta name="description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta name="robots" content="noindex">
 <link rel="canonical" href="https://alexiakeb.github.io/arnaque-ou-pas/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arnaque ou pas ?"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://alexiakeb.github.io/arnaque-ou-pas/"><meta property="og:title" content="Arnaque ou pas ?"><meta property="og:description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta property="og:image" content="https://alexiakeb.github.io/arnaque-ou-pas/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -445,6 +445,16 @@ start();window.CNT&&CNT.visit();
 // Une vérification = +1, sans le message ni le résultat
 let cpt='';addEventListener('hashchange',()=>{verif()});addEventListener('pagehide',()=>verif());function verif(){if(!st.txt.trim()||EX.includes(st.txt)||st.txt==cpt)return;cpt=st.txt;window.CNT&&CNT.add(['k'])}
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+/* Mise à jour toute seule, même depuis l'écran d'accueil : à l'ouverture et à chaque retour, on compare avec la version du site.
+   On ne recharge que sur l'accueil, si rien n'est commencé ; sinon quand la personne quitte l'appli. */
+(()=>{const MOI=document.documentElement.dataset.v;if(!MOI||!/^http/.test(location.protocol))return;let neuve='',vu=0,touche=false,photo=0;
+const libre=()=>['verifier','bienvenue','apprendre'].includes(view)&&!st.txt.trim()&&$('bar').hidden&&!$('img').disabled&&Date.now()-photo>3e5&&!document.getElementById('aepop');
+const changer=()=>{if(!neuve||!libre())return;try{const [v,t]=(localStorage.getItem('aop-maj')||'').split(' ');if(v==neuve&&Date.now()-t<3e5)return;localStorage.setItem('aop-maj',neuve+' '+Date.now())}catch{return}location.reload()};
+const verifier=()=>{if(document.hidden||Date.now()-vu<2e4)return;vu=Date.now();fetch('version.txt?t='+vu,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!/^[a-z0-9]{6,20}$/.test(t)||t==MOI)return;neuve=t;if(!touche)changer()}).catch(()=>{})};
+addEventListener('pointerdown',()=>touche=true,true);
+$('img').addEventListener('click',()=>photo=Date.now());['change','cancel'].forEach(e=>$('img').addEventListener(e,()=>photo=0));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){changer();touche=false}else verifier()});
+addEventListener('pageshow',e=>{if(e.persisted){touche=false;verifier()}});verifier()})();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?.(d=>{if(d&&d.ch)start(d)});
 }</script>
 <!--PUB-->

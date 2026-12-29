@@ -12,6 +12,7 @@ Une petite app web gratuite, en français : on montre un SMS, un mail ou une cap
 - `liste-amf.js` : sites des [listes noires de l'AMF](https://www.data.gouv.fr/organizations/autorite-des-marches-financiers/), data.gouv.fr, Licence Ouverte 2.0, fichier du 23 décembre 2026
 - `compte.js`, `config.js`, `admin/` : statistiques anonymes (Firebase « À qui le tour ? », collection `stats_arnaque`)
 - `sw.js` : ouverture sans connexion
+- `outils-version.sh` : à lancer avant chaque envoi, pour que l'app se mette à jour toute seule sur les téléphones (`version.txt`)
 
 Pages : `presentation/`, `mentions-legales/`, `confidentialite/`, `cgu/`, `404.html`, styles dans `pages.css`.
 
