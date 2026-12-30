@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-v="17fdcd54fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="fr" data-v="acc1d0968a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arnaque ou pas ?</title><meta name="description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta name="robots" content="noindex">
 <link rel="canonical" href="https://alexiakeb.github.io/arnaque-ou-pas/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arnaque ou pas ?"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://alexiakeb.github.io/arnaque-ou-pas/"><meta property="og:title" content="Arnaque ou pas ?"><meta property="og:description" content="Un SMS, un mail ou un appel bizarre ? Montrez-le, voyez le risque et sachez quoi faire. Gratuit, sans compte."><meta property="og:image" content="https://alexiakeb.github.io/arnaque-ou-pas/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -7,180 +7,86 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arnaque ou pas"><link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format('woff2');font-weight:400 800;font-display:swap}
-:root{color-scheme:light;--k:#14120f;--bg:#6ff0ae;--x:0;--y:0}
-*{box-sizing:border-box;min-width:0}html{background:var(--bg);overflow-x:clip;transition:background .35s}#game{overflow-x:clip;margin:0 -20px;padding:0 20px}
-body{margin:0;color:var(--k);font:500 18px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
-html:has([data-v=appel]),[data-v=appel],html:has([data-l="2"][data-v=resultat]),[data-v=resultat][data-l="2"]{--bg:#ff6a55}
-html:has([data-l="1"][data-v=resultat]),[data-v=resultat][data-l="1"],html:has([data-v=arnaques]),[data-v=arnaques],html:has([data-v=apprendre]),[data-v=apprendre]{--bg:#ffd23b}
-html:has([data-l="0"][data-v=resultat]),[data-v=resultat][data-l="0"],html:has([data-v=secours]),[data-v=secours]{--bg:#7cc8ff}
-html:has([data-v=histoire]),[data-v=histoire],html:has([data-v=voix]),[data-v=voix]{--bg:#c9aeff}html:has([data-v=donnees]),[data-v=donnees]{--bg:#ffa3d6}html:has([data-v=jeu]),[data-v=jeu]{--bg:#ff9d42}
-html:has([data-v=jeu][data-r=ok]),[data-v=jeu][data-r=ok]{--bg:#6ff0ae}html:has([data-v=jeu][data-r=ko]),[data-v=jeu][data-r=ko]{--bg:#ff6a55}
+/* Une seule structure partout : bandeau (retour, titre, une phrase), puis étapes numérotées ou lignes à toucher.
+   À toucher = bordure noire et flèche, ou bouton noir. Le corail ne sert qu'au danger. */
+:root{color-scheme:light;--k:#14120f;--v:#6ff0ae;--r:#ff6a55;--j:#ffd23b;--g:#f3f2ee;--x:0;--y:0}
+*{box-sizing:border-box;min-width:0}html{background:#fff;overflow-x:clip}
+body{margin:0;color:var(--k);font:500 18px/1.35 Outfit,system-ui,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
-main{max-width:560px;margin:auto;padding:14px 20px 32px;animation:in .35s cubic-bezier(.2,1.4,.5,1)}
-@keyframes in{from{transform:translateY(22px)}}
-h1{font-size:clamp(50px,15vw,84px);line-height:.92;letter-spacing:-.035em;font-weight:800;margin:0 0 14px}h2{font-size:30px;line-height:1;letter-spacing:-.02em;font-weight:800;margin:26px 0 12px}
-p{margin:0 0 14px}ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}a{color:inherit}
-:focus-visible{outline:4px solid #fff;outline-offset:3px}
-button,input,textarea{font:inherit;color:inherit}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 24px;border-radius:30px;border:0;background:#fff;color:var(--k);font-weight:700;cursor:pointer;text-decoration:none;text-align:center;line-height:1.15;transition:transform .12s}
-button:active,.btn:active,.tiles a:active{transform:scale(.95)}
-.k{background:var(--k);color:#fff}.wide{width:100%;font-size:21px;min-height:64px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-main .x{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--k);margin:0 0 16px auto}
-main .x::before{content:"";width:20px;height:20px;background:linear-gradient(45deg,#0000 44%,#fff 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,#fff 44% 56%,#0000 56%)}
-/* personnage */
-.face{display:block;width:100%;height:auto;overflow:visible}
-.pu{transform:translate(calc(var(--x)*13px),calc(var(--y)*13px));transition:transform .12s}
-.eyes{transform-origin:100px 88px;animation:blink 4.6s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
-.bob{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{50%{transform:translateY(-7px) scale(1.015,.985)}}
-.a2 .bob{animation:shake .5s 2}@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-.busy .pu{animation:scan .8s ease-in-out infinite alternate}@keyframes scan{from{transform:translate(-14px,5px)}to{transform:translate(14px,5px)}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-/* accueil */
-#v-verifier{text-align:center;padding-top:clamp(18px,4vh,44px)}#v-verifier h1{margin-bottom:6px}
-#img{position:absolute;width:1px;height:1px;opacity:0}#bar{position:absolute;width:1px;height:1px;opacity:0}
-.ring{--p:0;width:min(290px,72vw,40vh);min-width:210px;margin:14px auto 0}.ring label{display:block;cursor:pointer}
-.ring .btn{margin-top:-26px;position:relative;min-width:210px;font-size:22px;min-height:62px;overflow:hidden;isolation:isolate;box-shadow:0 0 0 6px var(--bg)}
-.ring .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffd23b;transform-origin:0 0;transform:scaleX(var(--p))}
-#img:focus-visible+.ring .btn{outline:4px solid var(--k);outline-offset:4px}.drop .ring{transform:scale(1.07)}
-#ocr{margin:10px 0 0;font-size:16px}.lnk{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;font-weight:700;text-underline-offset:5px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.tiles a{border-radius:26px;min-height:104px;padding:14px 16px;text-align:left;text-decoration:none;font-weight:800;font-size:21px;line-height:1.02;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .12s}
-.tiles svg{width:32px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.wv{display:flex;align-items:center;gap:4px;flex:1;height:38px}.wv i{flex:1;background:var(--k);border-radius:4px;animation:wv 1s ease-in-out infinite alternate}@keyframes wv{to{transform:scaleY(.45)}}
-.ht{font-size:clamp(38px,11vw,56px)}.qr{display:block;width:150px;background:#fff;padding:14px;border-radius:26px;margin:0 0 16px}
-.b.vo{display:flex;align-items:center;gap:13px;width:300px}.pl{width:44px;height:44px;border-radius:50%;background:var(--k);flex:none;display:grid;place-items:center}.pl::before{content:"";border:solid #0000;border-width:9px 0 9px 15px;border-left-color:#fff;margin-left:4px}
-#sos button:last-child:nth-child(odd){grid-column:1/-1}
-/* avis */
-.sm{width:min(190px,44vw)}.big{font-size:25px;line-height:1.12;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0 20px}.chips li{background:var(--k);color:#fff;border-radius:22px;padding:8px 16px;font-weight:700;margin:0}
-textarea,input[type=search]{display:block;width:100%;background:#fff;border:0;border-radius:26px;padding:17px 20px;font-size:18px}textarea{min-height:150px;resize:vertical}
-input[type=search]{border-radius:30px}::placeholder{color:#68645e;opacity:1}
-details{background:#fff;border-radius:26px;padding:0 20px;margin-top:10px}summary{cursor:pointer;list-style:none;min-height:58px;display:flex;align-items:center;justify-content:space-between;font-weight:700}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:30px;font-weight:700;line-height:1}details[open]>summary::after{content:"–"}details>div{padding-bottom:18px;font-size:17px}details textarea{background:#f1efeb}
-.q label{display:flex;gap:12px;align-items:center;min-height:50px;padding:6px 0;line-height:1.2;cursor:pointer}.q input{width:24px;height:24px;flex:none;accent-color:var(--k)}
-.b{border-radius:26px 26px 26px 6px;background:#fff;padding:16px 20px;font-size:21px;line-height:1.25;font-weight:700;width:fit-content;max-width:88%;margin:0 0 10px}.b.me{background:var(--k);color:#fff;border-radius:26px 26px 6px 26px;margin-left:auto}
-.nb{display:grid;gap:10px}.nb p{margin:0;background:#fff;border-radius:26px;padding:16px 20px}.nb b{display:block;font-size:42px;line-height:1;letter-spacing:-.03em;font-weight:800}
-.note{font-size:15px}.pied{display:flex;justify-content:center;gap:2px 14px;margin:8px 0 -10px;font-size:14px;white-space:nowrap}.pied a{padding:8px 0}
+main{max-width:620px;margin:auto;padding:0 20px 24px;zoom:var(--z,1)}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}h2{font-size:22px;line-height:1.15;font-weight:800;margin:22px 0 10px}h3{font-size:20px;line-height:1.15;font-weight:800}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:4px solid #1f6feb;outline-offset:3px}
+/* bandeau */
+.tete{background:var(--v);box-shadow:0 0 0 100vmax var(--v);clip-path:inset(0 -100vmax);padding:10px 0 18px;margin-bottom:18px}
+.tete p{margin-top:6px;font-size:18px;line-height:1.3}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 0;margin-bottom:4px;font-weight:700;font-size:18px;text-decoration:none;background:none;border:0;cursor:pointer}.back::before,.go::after{content:"";width:11px;height:11px;border:solid;border-width:3px 3px 0 0;border-radius:1px;flex:none}.back::before{transform:rotate(-135deg);margin-left:5px}
+/* à toucher */
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:8px 20px;border-radius:18px;border:3px solid var(--k);background:#fff;font-weight:700;font-size:20px;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s}.k{background:var(--k);color:#fff}
+.go{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px 18px 8px 14px;border-radius:18px;border:3px solid var(--k);background:#fff;font-weight:700;font-size:19px;line-height:1.15;text-align:left;text-decoration:none;cursor:pointer;transition:transform .12s}.go::after{transform:rotate(45deg);margin-left:auto}.go small{display:block;font-weight:500;font-size:16px;margin-top:2px}
+.go svg,.btn svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn:active,.go:active{transform:scale(.97)}.liste{display:grid;gap:10px}.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}.liens a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+@media(hover:hover){.go:hover,.btn:not(.k):hover{background:var(--g)}}
+#sos{gap:8px}#sos .go{min-height:50px;padding-block:6px}
 /* étapes */
-#sos{display:grid;grid-template-columns:1fr 1fr}#sos button{border-radius:24px;min-height:82px;font-size:20px;padding:12px;font-weight:800}
-.step{background:#fff;border-radius:34px;padding:24px;min-height:270px;display:flex;flex-direction:column;gap:12px;animation:in .3s cubic-bezier(.2,1.4,.5,1)}.step h2{font-size:clamp(32px,9vw,42px);margin:0}.step p{margin:0;font-size:19px}.step .btn{margin-top:auto}
-.dots{display:flex;gap:7px;margin:0 0 14px}.dots i{height:10px;flex:1;border-radius:5px;background:#14120f33}.dots .on{background:var(--k)}
-.nums{list-style:none;padding:0}.nums li{padding:10px 0;border-top:2px solid #eee}.nums b{display:block;font-size:24px}
-/* cartes */
-.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(86%,440px);scroll-snap-align:center;border-radius:34px;padding:22px;min-height:400px;display:flex;flex-direction:column;gap:14px}.card h2{font-size:35px;margin:0;text-wrap:balance}.card .b{font-size:18px;max-width:100%;font-weight:500}.card p{margin:0}.card button{margin-top:auto;width:100%}
-.scroll{display:flex;gap:8px;overflow-x:auto;margin:12px -20px;padding:2px 20px;scrollbar-width:none}.scroll button{flex:none;min-height:46px;padding:6px 18px}[aria-pressed=true]{background:var(--k);color:#fff}
-.pn{display:flex;align-items:center;justify-content:space-between}.pn button{width:58px;padding:0;font-size:26px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.duo button{min-height:84px;font-size:23px;font-weight:800;border-radius:28px}
-.dots .ok{background:#0f8a4c}.dots .ko{background:#c21f0c}.dots.g i{height:14px;border-radius:7px;box-shadow:0 0 0 2px #fff0}.dots.g .ok,.dots.g .ko{box-shadow:0 0 0 2px #fff}
-.ans{text-align:center;position:relative;animation:in .35s cubic-bezier(.2,1.4,.5,1)}.ans .sm{margin:0 auto 6px}.ans h1{margin:0 0 16px}
-.truth{display:block;width:fit-content;margin:0 auto 20px;background:var(--k);color:#fff;border-radius:20px;padding:12px 24px;font-size:clamp(23px,7vw,30px);line-height:1.1;font-weight:800;transform:rotate(-3deg);animation:stamp .4s .12s cubic-bezier(.2,1.5,.5,1) backwards}
-@keyframes stamp{from{transform:rotate(9deg) scale(1.9);opacity:0}}
-.mail{background:#fff;border-radius:28px;overflow:hidden}.mail p{margin:0;background:var(--k);color:#fff;padding:13px 20px;line-height:1.25}.mail p b{display:block;font-size:22px;font-weight:800}.mail q{display:block;quotes:none;padding:18px 20px 20px;font-size:22px;line-height:1.25;font-weight:700}
-.clue{background:#fff;border-radius:28px;padding:18px 20px;margin:0 0 18px}.clue small{display:block;font-size:16px;font-weight:700;margin-bottom:4px}.clue q{display:block;quotes:none;font-size:25px;line-height:1.15;font-weight:800;margin-bottom:8px}.clue p{margin:0}
-.pop{position:absolute;left:50%;top:90px;pointer-events:none}.pop i{position:absolute;width:14px;height:14px;border-radius:50%;opacity:0;animation:pop .8s ease-out}@keyframes pop{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--a),var(--b)) scale(.4)}}
-
-/* tout tient dans l'écran */
-main .x{float:right;width:44px;height:44px;margin:0 0 8px 12px;position:relative;z-index:2}
-main{padding-top:12px;padding-bottom:16px}
-.sm{width:min(150px,38vw,20vh);width:min(150px,38vw,20svh)}
-h1{font-size:clamp(38px,min(14vw,9.5vh),80px);margin-bottom:10px}.ht{font-size:clamp(32px,min(10vw,7vh),52px)}
-.dots{padding-top:15px;margin-bottom:12px}
-.big{font-size:clamp(19px,min(6vw,3.5vh),25px)}
-#v-verifier{height:calc(100vh/var(--z,1));height:calc(100svh/var(--z,1));min-height:470px;display:flex;flex-direction:column;padding:10px 16px 14px}
-#v-verifier h1{font-size:clamp(38px,min(13vw,9vh),76px);margin:0 0 4px;flex:none}
-#v-verifier .ring{flex:1 1 0;min-height:0;width:100%;margin:0;display:flex}
-#v-verifier .ring label{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
-#f0{flex:1 1 0;min-height:0;display:block;max-height:300px;aspect-ratio:1}#f0 .face{height:100%;width:100%}
-.ring .btn{flex:none;margin-top:-16px;min-height:52px;box-shadow:0 0 0 5px var(--bg)}
-#ocr{margin:6px 0 0;flex:none}.lnk{min-height:44px}
-#v-verifier .tiles{flex:none;gap:8px;margin-top:0}
-#v-verifier .tiles a{min-height:clamp(48px,8.4vh,66px);padding:6px 14px;border-radius:20px;flex-direction:row;align-items:center;justify-content:flex-start;font-size:clamp(17px,4.6vw,21px)}
-#v-verifier .tiles svg{width:26px;flex:none}
-.step{min-height:min(270px,42vh);padding:20px;border-radius:28px}.step h2{font-size:clamp(27px,min(8vw,6vh),40px)}
-#sos{margin:8px 0}#sos button{min-height:clamp(52px,9.6vh,82px);font-size:18px;padding:6px 10px;border-radius:20px}
-.card{min-height:min(400px,52vh);padding:20px;gap:10px}.card h2{font-size:clamp(26px,7.5vw,34px)}.card .b{font-size:17px;padding:13px 16px}
-.scroll{margin-block:8px}#search{padding:12px 20px}
-.duo{margin-top:12px}.duo button{min-height:clamp(58px,10vh,84px);font-size:21px;padding:6px 10px}
-.mail q{padding:14px 18px 16px;font-size:clamp(18px,min(5.4vw,3.3vh),22px)}.mail p{padding:10px 18px}
-#game h2{margin:10px 0}.clue{padding:14px 18px;margin-bottom:14px}.clue q{font-size:22px}.truth{margin-bottom:16px;padding:10px 20px}
-.qr{width:clamp(96px,17vh,150px);margin-bottom:12px}.chips{margin:10px 0 14px}.wide{min-height:58px}.row{margin:10px 0}
-@media(max-height:850px){#v-appel .sm,#res .sm{width:84px}#v-appel h1,#res h1{font-size:clamp(38px,12vw,50px);margin-bottom:6px}#v-appel p,#res p{margin-bottom:8px}#v-appel h2{margin:12px 0 8px;font-size:25px}
-#v-appel .chips,#res .chips{gap:6px;margin:8px 0 10px}#v-appel .chips li,#res .chips li{padding:5px 13px;font-size:16px}#v-appel .b{padding:12px 18px;font-size:19px}
-#v-appel .wide,#res .wide{min-height:50px;font-size:19px}#res .row{margin:8px 0}#res .row .btn{min-height:46px;padding:6px 16px}#v-resultat details{margin-top:8px}#v-resultat summary{min-height:46px}#v-resultat .note{font-size:14px;margin:8px 0 0!important}#v-resultat{padding-bottom:10px}}
-#res .pc{display:flex;align-items:baseline;gap:12px;font-size:clamp(50px,min(17vw,11vh),92px);margin-bottom:6px;line-height:.9}.pc small{font-size:.36em;letter-spacing:-.01em;font-weight:700}
-.bar{height:14px;border-radius:8px;background:#14120f30;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;border-radius:8px;background:var(--k);animation:bar .7s cubic-bezier(.2,.9,.3,1)}@keyframes bar{from{width:0}}
-#res .three{flex-wrap:nowrap;gap:8px}#res .three>*{flex:1 1 auto;padding:6px 10px;font-size:17px}
-.vd{display:flex;align-items:center;gap:14px;margin-bottom:12px}.vd .sm{flex:none;margin:0}#res .vd h1{margin:0}#res .vd .pc{display:block}.vd .pc small{display:block;font-size:22px;line-height:1.1;margin-top:4px}
-#v-verifier h1{font-size:clamp(28px,min(8.9vw,7.4vh),60px);padding:4px 46px 0}main .sub{margin:4px auto 6px;max-width:19em;flex:none}
-.ring .btn{font-size:20px;padding:8px 22px}.acts{display:flex;gap:8px;margin:12px 0;flex:none}.acts .btn{flex:1;padding:6px 8px;min-height:50px;font-size:17px}
-#v-verifier .tiles a{justify-content:center}#v-verifier .tiles a:last-child{grid-column:1/-1}
-#v-apprendre .tiles{margin-top:18px}#v-apprendre .tiles a{min-height:min(150px,26vh);border:3px solid var(--k)}#v-apprendre .wv{flex:none;width:54px;height:32px}
-.why{font-weight:700;margin:0 0 4px!important}.exm{background:#fff;border-radius:22px;padding:10px 16px;margin:0 56px 12px 0;line-height:1.25;font-weight:700}.exm small{display:block;font-size:14px;font-weight:500}
-#play{justify-content:flex-start;min-height:0;text-align:left;border:0}#play .wv i{animation-play-state:paused}#play.on .wv i{animation-play-state:running;animation-duration:.45s}#play.on .pl::before{border:0;width:14px;height:14px;margin:0;background:#fff;border-radius:2px}#sec{min-width:58px;text-align:right}
-#said{transition:background .2s}#said.on{background:#ffd23b}
-.chips li{background:none;color:var(--k);box-shadow:inset 0 0 0 2.5px var(--k)}
-.how{list-style:none;padding:0;margin:14px 0;display:grid;gap:9px}.how li{display:flex;align-items:center;gap:14px;border-radius:24px;padding:12px 16px;margin:0;font-weight:800;font-size:21px;line-height:1.1}.how b{width:42px;height:42px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;flex:none}.how small{display:block;font-size:16px;font-weight:500;line-height:1.25;margin-top:3px}
-#v-bienvenue h1{font-size:clamp(36px,min(12vw,8vh),66px)}#v-bienvenue .note{text-align:center;margin:10px 0 0}#v-bienvenue .sm{margin-bottom:8px;width:min(120px,30vw,16svh)}
-#v-verifier{position:relative}.help{position:absolute;top:10px;right:14px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:23px;text-decoration:none;z-index:2}
-/* s'adapte à chaque téléphone : fit() règle --z, puis deux colonnes quand l'écran est couché et bas */
-main{zoom:var(--z,1)}textarea,input[type=search]{font-size:max(18px,calc(16px/var(--z,1)))}
-@media(max-height:480px) and (min-aspect-ratio:5/4){
-main{max-width:960px;position:relative;padding:10px 68px 10px 20px}main .x{position:absolute;right:14px;top:10px;float:none;margin:0}
-#v-resultat,#v-appel,#game,#hist,#steps,#pick{columns:2;column-gap:22px}#game{margin:0;padding:0}
-#v-resultat>*,#res>*,#v-appel>*,#game>*,.ans>*,#hist>*,#steps>*,#pick>*{break-inside:avoid}#res,.ans{break-inside:auto!important}
-.dots{column-span:all;padding-top:4px;margin-bottom:10px}.sm,#v-appel .sm,#res .sm{width:72px}h1,#v-appel h1,#res h1{font-size:38px}#res .pc{font-size:48px}.ht{font-size:32px}
-.step{min-height:0;padding:16px;gap:8px}.step h2{font-size:26px}.step p{font-size:17px}#steps>p{margin-bottom:8px}.qr{width:96px}#sos{margin-top:0;gap:7px}#sos button{min-height:46px;font-size:16px}#v-secours details{margin-top:8px}#v-secours summary{min-height:44px}
-#v-verifier{max-width:960px;min-height:0;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/6fr 5fr;column-gap:20px;padding:10px 18px}
-#v-verifier>*{grid-column:1}#v-verifier h1{font-size:33px;padding:0}#v-bienvenue{columns:2;column-gap:22px;padding-right:20px}#v-bienvenue>*{break-inside:avoid}#v-bienvenue .how{break-before:column;margin-top:0}.how{gap:6px;margin-bottom:8px}.how li{padding:6px 12px;font-size:19px}.how small{font-size:15px;margin-top:0}.how b{width:34px;height:34px}main .sub{font-size:17px}#v-verifier .ring{height:100%}.acts{margin:8px 0 0}#v-verifier .tiles{grid-column:2;grid-row:1/6;grid-template-columns:1fr;align-self:center}#v-verifier .tiles a{min-height:60px;justify-content:flex-start}
-.why{display:none}#v-apprendre .tiles{margin-top:8px}#v-apprendre .tiles a{min-height:96px}
-#v-arnaques{display:grid;grid-template-columns:2fr 3fr;grid-template-rows:auto auto auto 1fr;column-gap:20px}#v-arnaques>*{grid-column:1}#v-arnaques .x{grid-column:2}#v-arnaques .scroll{margin-inline:0;padding-inline:0}
-#v-arnaques .deck{grid-column:2;grid-row:1/5;margin:0;padding:0}.card{flex-basis:100%;min-height:0;padding:16px}.pn{align-self:end}}
+.et{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:n}.et>li{counter-increment:n;display:grid;grid-template-columns:42px 1fr;column-gap:14px}.et>li::before{content:counter(n);grid-row:1/9;width:42px;height:42px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px}.et>li>*{grid-column:2}.et h3{margin-top:8px}.et p{margin-top:3px}.et .btn{margin-top:10px;min-height:50px;font-size:18px}
+.non{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}.non li{display:flex;gap:8px;font-weight:700;line-height:1.2}.non li::before{content:"✕";font-weight:800;color:#c4260f}
+.bloc{background:var(--g);border-radius:18px;padding:14px 18px}.bloc b{display:block}.dit{display:block;quotes:none;background:var(--g);border-radius:18px 18px 18px 4px;padding:12px 16px;line-height:1.3;overflow-wrap:anywhere}.dit.moi{background:var(--k);color:#fff;border-radius:18px 18px 4px 18px}
+.note{font-size:15px;line-height:1.35}.mt{margin-top:16px}
+/* personnage */
+.face{display:block;width:100%;height:auto;overflow:visible}.pu{transform:translate(calc(var(--x)*13px),calc(var(--y)*13px));transition:transform .12s}
+.eyes{transform-origin:100px 88px;animation:blink 4.6s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{50%{transform:translateY(-6px)}}.busy .pu{animation:scan .8s ease-in-out infinite alternate}@keyframes scan{from{transform:translate(-14px,5px)}to{transform:translate(14px,5px)}}
+/* accueil */
+.acc{display:grid;grid-template-columns:1fr 104px;gap:14px;align-items:center;padding-top:20px}.acc h1{font-size:clamp(34px,9.6vw,44px)}
+#img,#bar{position:absolute;width:1px;height:1px;opacity:0}#go{position:relative;overflow:hidden;isolation:isolate;min-height:66px;font-size:21px}#go::before{content:"";position:absolute;inset:0;z-index:-1;background:#0b7a4b;transform-origin:0 0;transform:scaleX(var(--p,0))}#img:focus-visible+label .btn{outline:4px solid #1f6feb;outline-offset:3px}#ring label{display:block}.drop #go{transform:scale(1.03)}#ocr{margin-top:8px;text-align:center}
+.pied{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:10px;font-size:14px}.pied a{padding:9px 0}
+/* avis */
+.avis{border-radius:24px;padding:16px 18px;background:var(--v)}.l1{background:var(--j)}.l2{background:var(--r)}.avis .h{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.avis h2{margin:0;font-size:29px;letter-spacing:-.02em;line-height:1.05}.avis b{font-size:20px}.bar{height:12px;border-radius:6px;background:#14120f2e;overflow:hidden;margin:12px 0 0}.bar i{display:block;height:100%;border-radius:6px;background:var(--k);animation:bar .7s cubic-bezier(.2,.9,.3,1)}@keyframes bar{from{width:0}}.avis p{margin-top:12px;font-weight:700;font-size:20px;line-height:1.2}
+.pq{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pq li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}.pq li::before{content:"!";flex:none;width:24px;height:24px;border-radius:50%;background:var(--r);display:grid;place-items:center;font-weight:800;font-size:16px}
+.lu{quotes:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.deux .btn{min-height:52px;font-size:18px;padding:6px 10px}
+textarea,input[type=search]{display:block;width:100%;background:#fff;border:3px solid var(--k);border-radius:18px;padding:13px 16px;font-size:max(18px,calc(16px/var(--z,1)))}textarea{min-height:170px;resize:vertical}::placeholder{color:#68645e;opacity:1}
+/* dépliants */
+details{border:3px solid var(--k);border-radius:18px;background:#fff}.liste+.liste,details+details{margin-top:0}summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:8px 18px;font-weight:700;font-size:19px;line-height:1.15}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;line-height:1;font-weight:700}details[open]>summary::after{content:"–"}summary small{display:block;font-weight:500;font-size:16px;margin-top:2px}details>div{padding:4px 18px 18px;display:grid;gap:12px}details ol{margin:0;padding-left:22px}details ol li{margin-bottom:6px}
+.nums{list-style:none;margin:0;padding:0}.nums li{padding:9px 0;border-top:2px solid var(--g)}.nums b{display:block;font-size:21px}
+/* vocal */
+.vo{justify-content:flex-start}.pl{width:38px;height:38px;border-radius:50%;background:var(--k);flex:none;display:grid;place-items:center}.pl::before{content:"";border:solid #0000;border-width:8px 0 8px 13px;border-left-color:#fff;margin-left:3px}.wv{display:flex;align-items:center;gap:3px;flex:1;height:32px}.wv i{flex:1;background:var(--k);border-radius:3px;animation:wv 1s ease-in-out infinite alternate paused}@keyframes wv{to{transform:scaleY(.4)}}#play.on .wv i{animation-play-state:running;animation-duration:.45s}#play.on .pl::before{border:0;width:13px;height:13px;margin:0;background:#fff;border-radius:2px}#sec{min-width:62px;text-align:right;font-size:17px}#said{margin-top:10px}#said.on{background:var(--j)}
+/* jeu */
+.dots{display:flex;gap:6px;margin:0 0 8px}.dots i{height:10px;flex:1;border-radius:5px;background:#dddad3}.dots .on{background:var(--k)}.dots .ok{background:#0f8a4c}.dots .ko{background:#c4260f}
+.mail{border-radius:20px;background:var(--g);padding:16px 18px;margin:12px 0}.mail p{font-size:17px}.mail q{display:block;quotes:none;margin-top:10px;font-size:22px;line-height:1.25;font-weight:700}
+.rep{border-radius:24px;padding:18px;background:var(--v);display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.rep.ko{background:var(--r)}.rep h2{margin:0;font-size:26px}.rep p{font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(max-width:360px){main{padding-inline:16px}.acc{grid-template-columns:1fr 80px}.non{gap:5px 8px}}
+/* écran large ou couché : deux colonnes, pour tout voir d'un coup */
+@media(min-width:900px),(max-height:520px) and (min-aspect-ratio:5/4){main{max-width:900px}.liste.d,.et.d{grid-template-columns:1fr 1fr}#v-verifier .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.cols h2:first-child{margin-top:0}.et.d{gap:18px 26px}.tete{padding-bottom:14px}}
+@media(max-height:520px) and (min-aspect-ratio:5/4){.tete{margin-bottom:12px;padding:4px 0 10px}.acc{padding-top:10px;grid-template-columns:1fr 64px}.acc h1{font-size:32px}h1{font-size:27px}}
+/* écran bas (petit téléphone, barres du navigateur) : on resserre */
+@media(max-height:690px){.tete{padding:4px 0 12px;margin-bottom:12px}.acc{padding-top:12px}.back{margin-bottom:0}.tete p{font-size:17px;margin-top:4px}h2{margin:14px 0 8px}#go{min-height:58px}.btn{min-height:52px}.go{min-height:56px;padding-block:5px}.liste{gap:8px}.et{gap:11px}.mt{margin-top:12px}.pied{margin-top:2px}.avis{padding:12px 16px}.avis .h{grid-template-columns:60px 1fr}.avis p{margin-top:8px;font-size:18px}.bar{margin-top:9px}.avis h2{font-size:26px}.pq{gap:5px}.deux .btn{min-height:48px}.dit{padding:9px 14px}}
+@media(max-height:590px) and (orientation:portrait){.acc{grid-template-columns:1fr 76px}.acc h1{font-size:31px}.pied a{padding:5px 0}.liens a{min-height:42px}.lu{-webkit-line-clamp:1}}
+@media(min-width:900px),(max-height:520px) and (min-aspect-ratio:5/4){#res{columns:2;column-gap:26px}#res>*{break-inside:avoid}#res section h2{margin-top:0}#v-voix .et,#v-histoire .et{grid-template-columns:1fr 1fr;column-gap:26px}}
 </style></head><body data-v="verifier">
-<main id="v-bienvenue" hidden><div class="sm" id="f2"></div><h1>Un message bizarre ?</h1><p class="big">Vérifiez-le avant de cliquer ou de payer.</p>
-<ol class="how"><li style="background:#fff"><b>1</b><span>Montrez-le<small>Une capture d'écran, ou le texte collé</small></span></li><li style="background:#ffd23b"><b>2</b><span>Voyez le risque<small>Un pourcentage, et ce qui m'alerte</small></span></li><li style="background:#7cc8ff"><b>3</b><span>Sachez quoi faire<small>Même si vous avez déjà payé</small></span></li></ol>
-<a class="btn k wide" href="#verifier">C'est parti</a><p class="note">Gratuit. Vos messages restent sur votre téléphone.</p></main>
-
-<main id="v-verifier"><a class="help" href="#bienvenue" aria-label="Comment ça marche">?</a><h1>Arnaque ou pas ?</h1><p class="big sub">Un message bizarre ? Montrez-le, je vous dis le risque.</p>
-<input type="file" id="img" accept="image/*" multiple aria-describedby="ocr"><div class="ring" id="ring"><label for="img"><span id="f0"></span><span class="btn k" id="go">Choisir une capture d'écran</span></label></div>
+<main id="v-verifier"><div class="tete acc"><div><h1>Arnaque ou pas ?</h1><p>Vérifiez un message bizarre avant de cliquer ou de payer.</p></div><div id="f0"></div></div>
+<div class="cols"><section><h2>J'ai reçu un message</h2><input type="file" id="img" accept="image/*" multiple aria-describedby="ocr"><div id="ring"><label for="img"><span class="btn k" id="go"></span></label></div>
 <p id="ocr" role="status" hidden></p><progress id="bar" max="1" value="0" aria-label="Lecture de l'image" hidden></progress>
-<div class="acts"><a class="btn" href="#resultat" id="paste">Coller le texte</a><a class="btn" href="#resultat" id="last" hidden>Revoir l'avis</a><a class="btn" href="#resultat" id="demo">Voir un exemple</a></div>
-<nav class="tiles" aria-label="Autres aides"><a href="#appel" style="background:#ff6a55"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>On m'appelle</a><a href="#secours" style="background:#7cc8ff"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>J'ai payé</a><a href="#apprendre" style="background:#ffd23b"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Apprendre à les repérer</a></nav><p class="pied"><a href="presentation/">À propos</a><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></main>
+<a class="btn" style="margin-top:10px" href="#coller" id="paste">Coller le texte</a><p class="liens"><a href="#resultat" id="demo">Voir un exemple</a><a href="#resultat" id="last" hidden>Revoir mon avis</a><a href="#bienvenue">Comment ça marche ?</a></p></section>
+<section><h2>Autre situation</h2><nav class="liste" aria-label="Autre situation"><a class="go" href="#appel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>On m'appelle<small>Quoi dire, quoi faire</small></span></a><a class="go" href="#secours"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span>J'ai payé ou donné un code<small>Les gestes, dans l'ordre</small></span></a><a class="go" href="#apprendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Je veux apprendre<small>Exemples d'arnaques et jeu</small></span></a></nav></section></div>
+<p class="pied"><a href="presentation/">À propos</a><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></main>
 
-<main id="v-apprendre" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><h1>Apprendre</h1>
-<nav class="tiles" aria-label="Apprendre"><a href="#jeu" style="background:#ff9d42"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Jouer : vrai ou faux message ?</a><a href="#arnaques" style="background:#ffd23b"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg>Les arnaques connues</a><a href="#voix" style="background:#c9aeff"><span class="wv" aria-hidden="true"><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:35%"></i></span>Ils imitent nos voix</a><a href="#donnees" style="background:#ffa3d6"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Il connaît mon RIB</a></nav></main>
+<main id="v-bienvenue" hidden><div class="tete"><a class="back" href="#verifier">Accueil</a><h1>Comment ça marche ?</h1><p>L'appli lit un message et vous dit s'il ressemble à une arnaque.</p></div>
+<ol class="et"><li><h3>Montrez le message</h3><p>Une capture d'écran, ou le texte collé.</p></li><li><h3>Lisez le risque</h3><p>Un pourcentage, et les raisons.</p></li><li><h3>Suivez le conseil</h3><p>Même si vous avez déjà payé.</p></li></ol>
+<p class="bloc mt">C'est gratuit. Vos messages restent sur votre téléphone.</p><a class="btn k mt" href="#verifier">Vérifier un message</a></main>
 
-<main id="v-resultat" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><div id="res" aria-live="polite"></div>
-<p id="low" class="b" hidden>Image difficile à lire : vérifiez le message.</p><details id="edit"><summary>Voir le message</summary><div><label for="txt" class="note" id="tl">Corrigez-le s'il a été mal lu.</label><textarea id="txt" spellcheck="false" placeholder="Collez le SMS ou le mail ici"></textarea>
-<div class="row"><button id="ex" class="k">Un exemple</button><button id="clear">Effacer</button></div><p class="note" id="exn">Exemple inventé.</p></div></details>
-<details id="more"><summary>Cocher ce qu'on vous demande</summary><div class="q" id="qs"></div></details>
-<p class="note" style="margin-top:14px">Une estimation, pas une certitude. Rien n'est envoyé.</p></main>
+<main id="v-coller" hidden><div class="tete"><a class="back" href="#verifier">Accueil</a><h1>Coller le message</h1><p>Copiez le SMS ou le mail, puis collez-le ici.</p></div>
+<label for="txt" class="note" id="low" hidden>L'image était difficile à lire. Corrigez le texte si besoin.</label><textarea id="txt" spellcheck="false" aria-label="Texte du message" placeholder="Appuyez longtemps ici, puis « Coller »"></textarea>
+<button class="btn k mt" id="ok">Vérifier ce message</button><p id="vide" class="note mt" role="status"></p><p class="note">Rien n'est envoyé. Le texte reste sur votre téléphone.</p></main>
 
-<main id="v-appel" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><div class="sm a2" id="f1"></div><h1>Raccro&shy;chez.</h1><p class="big">Même si le numéro de votre banque s'affiche.</p>
-<p class="b me">« Je vous rappelle moi-même. »</p><p>Au numéro écrit sur votre carte.</p>
-<h2>Il veut ça ? Arnaque.</h2><ul class="chips"><li>Un code</li><li>Votre carte</li><li>Une validation</li><li>Un virement</li><li>Installer un logiciel</li><li>Le secret</li></ul>
-<a class="btn wide" href="#donnees">Mais il a mon RIB !</a></main>
+<main id="v-resultat" hidden><div class="tete"><a class="back" href="#verifier">Accueil</a><h1>Mon avis</h1></div><div id="res" aria-live="polite"></div></main>
 
-<main id="v-donnees" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><p class="b">« Je connais votre RIB, c'est bien la preuve ! »</p><p class="b me">Et alors ?</p>
-<h1 style="margin-top:22px">Ça ne prouve rien.</h1><p class="big">Vos infos ont sûrement déjà fuité. Les escrocs se les échangent.</p>
-<div class="nb"><p><b>24 millions</b>de contrats Free, en 2024</p><p><b>43 millions</b>de personnes au plus, France Travail, en 2024</p><p><b>1,2 million</b>de comptes bancaires environ, début 2026</p></div>
-<h2>La seule question</h2><p class="big">Pas « que sait-il ? » mais « que veut-il ? »</p><p>Avec le RIB seul, il ne peut pas faire de virement à votre place. Il lui manque votre code. C'est pour ça qu'il appelle.</p>
-<details><summary>Mon RIB a fuité, je fais quoi ?</summary><div><ol><li>Surveillez vos comptes, même les petites sommes.</li><li>Vérifiez les créanciers autorisés dans l'espace de votre banque.</li><li>Prélèvement jamais autorisé : contestez jusqu'à 13 mois après. S'il était autorisé : 8 semaines.</li><li>Changez vos mots de passe et activez la double authentification.</li></ol></div></details>
-<details><summary>Sources et limites</summary><div><p class="note">Guide d'information pour la France, vérifié en décembre 2026. Il peut se tromper et ne remplace ni votre banque ni la police. Les messages cités sont des exemples inventés.</p> <p class="note">Sites de placement signalés : <a href="https://www.data.gouv.fr/organizations/autorite-des-marches-financiers/">listes noires de l'AMF</a>, data.gouv.fr, Licence Ouverte 2.0, fichier du 23 décembre 2026. Un site absent de la liste n'est pas forcément sûr.</p> <p class="note">Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31324">fraude à la carte</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34000">faux vendeurs</a> et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34124">arnaque aux sentiments</a> (Service Public), <a href="https://cnil.fr/fr/fuite-de-donnees-sur-internet-et-vol-de-votre-iban-comment-vous-proteger-si-vous-etes-concerne">vol d'IBAN</a> et <a href="https://www.cnil.fr/sanction-free-2026">fuite Free</a> (CNIL), <a href="https://www.lesclesdelabanque.com/particulier/fraude-faux-conseiller/">faux conseiller</a> et <a href="https://www.lesclesdelabanque.com/particulier/vol-iban-comment-reagir/">vol d'IBAN</a> (Les clés de la banque), <a href="https://www.futura-sciences.com/tech/actualites/cybersecurite-piratage-dgfip-12-million-iban-sepa-consultes-131701/">fichier des comptes</a> (Futura).</p><p class="note">Arnaques récentes : <a href="https://lesbases.anct.gouv.fr/ressources/les-arnaques-a-l-ere-de-l-ia-ce-qu-il-faut-savoir-pour-ne-pas-se-faire-pieger">voix et IA</a> (Les Bases), <a href="https://www.parlons-politique.fr/actualite-nationale/un-faux-vote-peut-livrer-vos-conversations-whatsapp-les-reflexes-pour-eviter-lusurpation-de-votre-compte_29998/">WhatsApp</a> (Parlons Politique), <a href="https://www.ici.fr/emissions/ici-pas-d-arnaque/les-arnaques-au-paiement-sans-contact-explosent-8617860">sans contact</a> (ICI), <a href="https://selectra.info/telecom/actualites/marche/faux-captcha-clickfix-arnaque-commande-piegee">faux captcha</a> (Selectra).</p></div></details></main>
+<main id="v-appel" hidden><div class="tete"><a class="back" href="#verifier">Accueil</a><h1>On m'appelle</h1><p>Banque, police, dépannage… Faites ces 3 gestes.</p></div>
+<ol class="et"><li><h3>Raccrochez</h3><p>Même si le numéro de votre banque s'affiche. Dites : « Je vous rappelle. »</p></li><li><h3>Ne donnez rien</h3><p>Si on vous demande ça, c'est une arnaque :</p><ul class="non"><li>Un code</li><li>Votre carte</li><li>Un virement</li><li>Valider dans l'appli</li><li>Installer un logiciel</li><li>Garder le secret</li></ul></li><li><h3>Rappelez vous-même</h3><p>Au numéro écrit sur votre carte bancaire.</p></li></ol>
+<div class="liste d mt"><a class="go" href="#donnees"><span>Mais il connaît mon RIB !</span></a><a class="go" href="#secours"><span>J'ai déjà donné un code</span></a></div></main>
 
-<main id="v-voix" hidden><a class="x" href="#verifier" aria-label="Accueil"></a>
-<button class="b vo" id="play" aria-label="Écouter le message vocal"><span class="pl" aria-hidden="true"></span><span class="wv" aria-hidden="true"><i style="height:30%;animation-delay:0.00s"></i><i style="height:55%;animation-delay:-0.13s"></i><i style="height:90%;animation-delay:-0.26s"></i><i style="height:45%;animation-delay:-0.39s"></i><i style="height:70%;animation-delay:-0.52s"></i><i style="height:100%;animation-delay:-0.65s"></i><i style="height:60%;animation-delay:-0.78s"></i><i style="height:35%;animation-delay:-0.91s"></i><i style="height:80%;animation-delay:-1.04s"></i><i style="height:95%;animation-delay:-1.17s"></i><i style="height:50%;animation-delay:-1.30s"></i><i style="height:75%;animation-delay:-1.43s"></i><i style="height:40%;animation-delay:-1.56s"></i><i style="height:65%;animation-delay:-1.69s"></i><i style="height:85%;animation-delay:-1.82s"></i><i style="height:30%;animation-delay:-1.95s"></i></span><small id="sec">Écouter</small></button><p class="b" id="said">« Papa, j'ai eu un accident, il me faut de l'argent… »</p><p class="b me">C'est sa voix !</p>
-<h1 style="margin-top:22px">Mais pas lui.</h1><p class="big">Une IA peut copier une voix à partir de vocaux ou de vidéos.</p>
-<h2>Le bon réflexe</h2><div class="nb"><p><b>Raccrochez</b>Même s'il pleure. Surtout s'il presse.</p><p><b>Rappelez</b>Sur son numéro habituel, par un appel normal.</p><p><b>Piégez-le</b>« Comment s'appelait notre chien ? »</p></div>
-<h2>À faire ce soir</h2><p class="big">Choisissez un mot secret en famille. Pas de mot, pas d'argent.</p>
-<h2>Et votre WhatsApp ?</h2><p>Un inconnu peut le lire sans que vous le sachiez. Ouvrez WhatsApp, Réglages, « Appareils connectés ». Vous ne reconnaissez pas un appareil ? Déconnectez-le.</p>
-<a class="btn k wide" href="#histoire">Histoire vraie : le vote piégé</a><div class="row"><a class="btn" href="#secours" data-wa>WhatsApp piraté</a><a class="btn" href="#arnaques" data-new>Les nouvelles arnaques</a></div></main>
-
-<main id="v-histoire" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><div id="hist" aria-live="polite"></div></main>
-
-<main id="v-secours" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><div id="pick"><h1>Pas de panique.</h1><p class="big">Vous avez…</p><div class="row" id="sos"></div></div><div id="steps" aria-live="polite"></div>
-<details><summary>Tous les numéros</summary><div><ul class="nums">
+<main id="v-secours" hidden><div id="pick"><div class="tete"><a class="back" href="#verifier">Accueil</a><h1>Qu'avez-vous fait ?</h1><p>Choisissez. Je vous donne les gestes, dans l'ordre.</p></div><div class="liste d" id="sos"></div></div><div id="steps" aria-live="polite"></div>
+<details class="mt"><summary>Tous les numéros utiles</summary><div><ul class="nums">
 <li><b>Votre banque</b>Au numéro écrit sur votre carte, vos relevés ou dans l'application.</li>
 <li><b><a href="tel:0892705705">0 892 705 705</a></b>Opposition à la carte, 24h/24 et 7j/7. Appel payant.</li>
 <li><b><a href="https://17cyber.gouv.fr">17cyber.gouv.fr</a></b>Diagnostic et aide en ligne, 24h/24.</li>
@@ -190,9 +96,28 @@ main{max-width:960px;position:relative;padding:10px 68px 10px 20px}main .x{posit
 <li><b><a href="tel:3018">3018</a></b>Chantage et violences en ligne, surtout pour les jeunes. Gratuit, tous les jours de 9h à 23h.</li>
 <li><b><a href="tel:17">17</a> ou 112</b>En cas de danger immédiat. Par SMS : 114.</li></ul></div></details></main>
 
-<main id="v-arnaques" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><h1>Déjà vu ?</h1><input type="search" id="search" aria-label="Rechercher une arnaque" placeholder="colis, banque, Vinted…"><div class="scroll" id="cats"></div><div class="deck" id="list" tabindex="0" aria-label="Cartes d'arnaques"></div><div class="pn"><button id="pv" aria-label="Précédente">←</button><b id="count" role="status"></b><button id="nx" aria-label="Suivante">→</button></div></main>
+<main id="v-apprendre" hidden><div class="tete"><a class="back" href="#verifier">Accueil</a><h1>Apprendre</h1><p>Que voulez-vous voir ?</p></div>
+<nav class="liste" aria-label="Apprendre"><a class="go" href="#arnaques"><span>Les arnaques connues<small>27 exemples de messages piégés</small></span></a><a class="go" href="#jeu"><span>Le jeu<small>8 messages : arnaque ou pas ?</small></span></a><a class="go" href="#voix"><span>La voix copiée<small>C'est la voix d'un proche, mais ce n'est pas lui</small></span></a><a class="go" href="#donnees"><span>« Je connais votre RIB »<small>Pourquoi ce n'est pas une preuve</small></span></a><a class="go" href="#histoire"><span>Une histoire vraie<small>Un simple vote, et WhatsApp est piraté</small></span></a></nav></main>
 
-<main id="v-jeu" hidden><a class="x" href="#verifier" aria-label="Accueil"></a><div id="game" aria-live="polite"></div></main>
+<main id="v-arnaques" hidden><div class="tete"><a class="back" href="#apprendre">Apprendre</a><h1>Les arnaques connues</h1><p>Touchez une ligne pour voir le message et le bon geste.</p></div>
+<input type="search" id="search" aria-label="Rechercher une arnaque" placeholder="Chercher : colis, banque, Vinted…"><div id="list"></div></main>
+
+<main id="v-voix" hidden><div class="tete"><a class="back" href="#apprendre">Apprendre</a><h1>La voix copiée</h1><p>Avec une IA, un escroc peut imiter la voix d'un proche.</p></div>
+<button class="btn vo" id="play" aria-label="Écouter un exemple de message vocal"><span class="pl" aria-hidden="true"></span><span class="wv" aria-hidden="true"><i style="height:30%;animation-delay:0.00s"></i><i style="height:55%;animation-delay:-0.13s"></i><i style="height:90%;animation-delay:-0.26s"></i><i style="height:45%;animation-delay:-0.39s"></i><i style="height:70%;animation-delay:-0.52s"></i><i style="height:100%;animation-delay:-0.65s"></i><i style="height:60%;animation-delay:-0.78s"></i><i style="height:35%;animation-delay:-0.91s"></i><i style="height:80%;animation-delay:-1.04s"></i><i style="height:95%;animation-delay:-1.17s"></i><i style="height:50%;animation-delay:-1.30s"></i><i style="height:75%;animation-delay:-1.43s"></i><i style="height:40%;animation-delay:-1.56s"></i><i style="height:65%;animation-delay:-1.69s"></i><i style="height:85%;animation-delay:-1.82s"></i><i style="height:30%;animation-delay:-1.95s"></i></span><small id="sec">Écouter</small></button><p class="dit" id="said">« Papa, j'ai eu un accident, il me faut de l'argent… »</p>
+<h2>Que faire ?</h2><ol class="et"><li><h3>Raccrochez</h3><p>Même s'il pleure. Surtout s'il vous presse.</p></li><li><h3>Rappelez votre proche</h3><p>Sur son numéro habituel, par un appel normal.</p></li><li><h3>Posez une question</h3><p>« Comment s'appelait notre chien ? »</p></li></ol>
+<div class="bloc mt"><b>À faire ce soir en famille</b>Choisissez un mot secret. Pas de mot, pas d'argent.</div></main>
+
+<main id="v-donnees" hidden><div class="tete"><a class="back" id="rdon" href="#apprendre">Apprendre</a><h1>« Je connais votre RIB »</h1><p>Ce n'est pas une preuve. Beaucoup de nos données ont été volées.</p></div>
+<h2 style="margin-top:0">Quelques vols de données</h2><ul class="nums"><li><b>24 millions</b>de contrats Free, en 2024</li><li><b>43 millions</b>de personnes au plus, France Travail, en 2024</li><li><b>1,2 million</b>de comptes bancaires environ, début 2026</li></ul>
+<div class="bloc mt"><b>Que peut-il faire avec mon RIB ?</b>Pas de virement à votre place : il lui manque votre code. C'est pour ça qu'il vous appelle.</div>
+<details class="mt"><summary>Mon RIB a été volé, que faire ?</summary><div><ol><li>Surveillez vos comptes, même les petites sommes.</li><li>Vérifiez les créanciers autorisés dans l'espace de votre banque.</li><li>Prélèvement jamais autorisé : contestez jusqu'à 13 mois après. S'il était autorisé : 8 semaines.</li><li>Changez vos mots de passe et activez la double authentification.</li></ol></div></details>
+<details class="mt"><summary>Sources et limites</summary><div><p class="note">Guide d'information pour la France, vérifié en décembre 2026. Il peut se tromper et ne remplace ni votre banque ni la police. Les messages cités sont des exemples inventés.</p> <p class="note">Sites de placement signalés : <a href="https://www.data.gouv.fr/organizations/autorite-des-marches-financiers/">listes noires de l'AMF</a>, data.gouv.fr, Licence Ouverte 2.0, fichier du 23 décembre 2026. Un site absent de la liste n'est pas forcément sûr.</p> <p class="note">Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31324">fraude à la carte</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34000">faux vendeurs</a> et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34124">arnaque aux sentiments</a> (Service Public), <a href="https://cnil.fr/fr/fuite-de-donnees-sur-internet-et-vol-de-votre-iban-comment-vous-proteger-si-vous-etes-concerne">vol d'IBAN</a> et <a href="https://www.cnil.fr/sanction-free-2026">fuite Free</a> (CNIL), <a href="https://www.lesclesdelabanque.com/particulier/fraude-faux-conseiller/">faux conseiller</a> et <a href="https://www.lesclesdelabanque.com/particulier/vol-iban-comment-reagir/">vol d'IBAN</a> (Les clés de la banque), <a href="https://www.futura-sciences.com/tech/actualites/cybersecurite-piratage-dgfip-12-million-iban-sepa-consultes-131701/">fichier des comptes</a> (Futura).</p><p class="note">Arnaques récentes : <a href="https://lesbases.anct.gouv.fr/ressources/les-arnaques-a-l-ere-de-l-ia-ce-qu-il-faut-savoir-pour-ne-pas-se-faire-pieger">voix et IA</a> (Les Bases), <a href="https://www.parlons-politique.fr/actualite-nationale/un-faux-vote-peut-livrer-vos-conversations-whatsapp-les-reflexes-pour-eviter-lusurpation-de-votre-compte_29998/">WhatsApp</a> (Parlons Politique), <a href="https://www.ici.fr/emissions/ici-pas-d-arnaque/les-arnaques-au-paiement-sans-contact-explosent-8617860">sans contact</a> (ICI), <a href="https://selectra.info/telecom/actualites/marche/faux-captcha-clickfix-arnaque-commande-piegee">faux captcha</a> (Selectra).</p></div></details></main>
+
+<main id="v-histoire" hidden><div class="tete"><a class="back" href="#apprendre">Apprendre</a><h1>Une histoire vraie</h1><p>Un simple vote, et WhatsApp est piraté.</p></div>
+<ol class="et"><li><h3>Une amie m'écrit</h3><p class="dit">« Tu peux voter pour la fille d'une amie ? Elle danse ! »</p></li><li><h3>Je vote</h3><p>Une jolie page, des petites danseuses. Rien de louche.</p></li><li><h3>On me demande de valider</h3><p>Un QR code, à scanner avec mon WhatsApp. Je scanne.</p></li><li><h3>Ils sont entrés</h3><p>Ce QR code a relié mon WhatsApp à leur appareil.</p></li><li><h3>Ils écrivent à mes contacts</h3><p class="dit">« J'ai un problème de dents, il me faut de l'argent… »</p><p>À ma place. Parfois même avec ma voix.</p></li></ol>
+<div class="bloc mt"><b>À retenir</b>Un vote ne demande jamais WhatsApp.</div><a class="btn k mt" href="#secours" data-wa>Ça m'est arrivé aussi</a></main>
+
+<main id="v-jeu" hidden><div class="tete"><a class="back" href="#apprendre">Apprendre</a><h1>Arnaque ou pas ?</h1></div><div id="game" aria-live="polite"></div></main>
 <script src="config.js"></script><script src="compte.js"></script>
 <script>{
 const $=i=>document.getElementById(i),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ');
@@ -268,16 +193,15 @@ const EX=['Votre colis est bloqué. Réglez 1,99 € avant ce soir : suivi-col
 // Étapes : [titre, détail, bouton facultatif [texte, lien]]
 const BQ=['Appelez votre banque','Tout de suite. Au numéro écrit sur votre carte.'];
 const H={
-card:['Donné ma carte, ou collé au téléphone',[['Bloquez la carte','Dans l\'app de votre banque, ou au 0 892 705 705 (24h/24, payant).',['Appeler le 0 892 705 705','tel:0892705705']],['Contestez','Signalez à la banque chaque paiement inconnu. Au plus tard dans les 13 mois.'],['Signalez','Achat en ligne inconnu et carte toujours en main ? Déclarez-le sur Perceval.',['Ouvrir Service Public','https://www.service-public.gouv.fr/particuliers/vosdroits/F31324']],['Restez méfiant','Une fausse « banque » peut vous rappeler dans les jours qui viennent.']]],
-code:['Donné un code',[BQ,['Faites tout bloquer','Demandez le blocage des opérations et des accès.'],['Changez le mot de passe','Et vérifiez qu\'aucun bénéficiaire n\'a été ajouté.'],['Gardez les preuves','SMS, captures, journal d\'appels.'],['Portez plainte','Puis demandez le remboursement par écrit. Refus ? Saisissez le médiateur de la banque.']]],
-wire:['Fait un virement',[['Appelez votre banque','Demandez le « rappel du virement ». Chaque minute compte, sans garantie de retour.'],['Coupez le contact','Et ne payez aucun « frais de déblocage ».'],['Gardez les preuves','Le RIB du destinataire et tous les messages.'],['Portez plainte','Au commissariat ou à la gendarmerie. En ligne dans certains cas, comme un faux vendeur.',['Voir sur Service Public','https://www.service-public.gouv.fr/particuliers/vosdroits/F34000']]]],
-pass:['Donné un mot de passe',[['Changez-le','Partout où vous l\'utilisez. Commencez par votre boîte mail.'],['Ajoutez un verrou','Activez la double authentification.'],['Déconnectez tout','Dans les réglages du compte, fermez les autres appareils.'],['Prévenez vos contacts','L\'escroc peut leur écrire à votre place.']]],
-rib:['Donné mon RIB ou mes papiers',[['Prévenez la banque','Et surveillez vos comptes.'],['Bloquez les inconnus','Vérifiez les créanciers autorisés, refusez les autres.'],['Gardez les preuves','Portez plainte si quelqu\'un utilise votre identité.'],['Restez méfiant','Le prochain appel sera très bien renseigné.']]],
-click:['Juste cliqué',[['Respirez','Rien rempli, rien installé ? Le risque est généralement faible.'],['Fermez la page','Un fichier téléchargé ? Supprimez-le sans l\'ouvrir.'],['Mettez à jour','Votre appareil, puis lancez un antivirus.'],['Signalez','Transférez le SMS au 33700, puis supprimez-le.']]],
-soft:['Installé un logiciel',[['Coupez internet','Wifi et câble, sur cet appareil.'],['Appelez votre banque','Depuis un autre téléphone. Changez aussi vos mots de passe.'],['Désinstallez','Et faites vérifier l\'appareil.'],['Faites-vous aider','17Cyber répond en ligne, 24h/24.',['Ouvrir 17Cyber','https://17cyber.gouv.fr']],['Portez plainte','Avec toutes les preuves.']]],
-wa:['WhatsApp piraté',[['Chassez l\'intrus','WhatsApp, Réglages, « Appareils connectés ». Déconnectez tout ce que vous ne reconnaissez pas.'],['Verrouillez','Réglages, Compte, « Vérification en deux étapes ». Choisissez un code à vous.'],['Prévenez vos proches','Tout de suite, par SMS. L\'escroc leur écrit en ce moment, peut-être avec votre voix.',['Copier le message d\'alerte','copy']],['Faites-vous aider','Compte perdu ou argent envoyé ? 17Cyber répond en ligne, 24h/24.',['Ouvrir 17Cyber','https://17cyber.gouv.fr']]]],
-black:['Du chantage',[['Ne payez pas','Ne répondez plus. Payer ne l\'arrête pas.'],['Parlez-en','Le 3018 est gratuit et anonyme, tous les jours de 9h à 23h. Pour tous : 116 006.',['Appeler le 3018','tel:3018']],['Gardez les preuves','Captures datées du profil, des messages, du numéro.'],['Faites retirer','Signalez le compte à la plateforme.'],['Portez plainte','Vous avez payé ? Appelez aussi votre banque.']]]};
-const SH={code:'Veut un code',valid:'Veut une validation',safe:'Faux compte sûr',ghost:'Code WhatsApp',vote:'Vote en ligne',dom:'Adresse étrange',nfc:'Copie de carte',cmd:'Virus caché',voice:'Voix imitable',remote:'Voit votre écran',gift:'Paiement intraçable',new:'« Nouveau numéro »',upd:'Veut vos infos',org:'Se dit officiel',job:'Argent facile',rib:'RIB changé',recv:'Faux paiement',rent:'Payer sans voir',tech:'Faux dépannage',favor:'Service étrange',card:'Veut votre carte',amf:'Liste noire AMF',fake:'Fausse adresse',black:'Chantage',link:'Lien à cliquer',pay:'Veut de l\'argent',fast:'Vous presse',secret:'Vous isole',good:'Trop beau',data:'Connaît vos infos'};
+card:['J\'ai donné ma carte',[['Bloquez la carte','Dans l\'app de votre banque, ou au 0 892 705 705 (24h/24, payant).',['Appeler le 0 892 705 705','tel:0892705705']],['Contestez','Signalez à la banque chaque paiement inconnu. Au plus tard dans les 13 mois.'],['Signalez','Achat en ligne inconnu et carte toujours en main ? Déclarez-le sur Perceval.',['Ouvrir Service Public','https://www.service-public.gouv.fr/particuliers/vosdroits/F31324']],['Restez méfiant','Une fausse « banque » peut vous rappeler dans les jours qui viennent.']]],
+code:['J\'ai donné un code',[BQ,['Faites tout bloquer','Demandez le blocage des opérations et des accès.'],['Changez le mot de passe','Et vérifiez qu\'aucun bénéficiaire n\'a été ajouté.'],['Gardez les preuves','SMS, captures, journal d\'appels.'],['Portez plainte','Puis demandez le remboursement par écrit. Refus ? Saisissez le médiateur de la banque.']]],
+wire:['J\'ai fait un virement',[['Appelez votre banque','Demandez le « rappel du virement ». Chaque minute compte, sans garantie de retour.'],['Coupez le contact','Et ne payez aucun « frais de déblocage ».'],['Gardez les preuves','Le RIB du destinataire et tous les messages.'],['Portez plainte','Au commissariat ou à la gendarmerie. En ligne dans certains cas, comme un faux vendeur.',['Voir sur Service Public','https://www.service-public.gouv.fr/particuliers/vosdroits/F34000']]]],
+pass:['J\'ai donné un mot de passe',[['Changez-le','Partout où vous l\'utilisez. Commencez par votre boîte mail.'],['Ajoutez un verrou','Activez la double authentification.'],['Déconnectez tout','Dans les réglages du compte, fermez les autres appareils.'],['Prévenez vos contacts','L\'escroc peut leur écrire à votre place.']]],
+rib:['J\'ai donné mon RIB ou mes papiers',[['Prévenez la banque','Et surveillez vos comptes.'],['Bloquez les inconnus','Vérifiez les créanciers autorisés, refusez les autres.'],['Gardez les preuves','Portez plainte si quelqu\'un utilise votre identité.'],['Restez méfiant','Le prochain appel sera très bien renseigné.']]],
+click:['J\'ai seulement cliqué',[['Respirez','Rien rempli, rien installé ? Le risque est généralement faible.'],['Fermez la page','Un fichier téléchargé ? Supprimez-le sans l\'ouvrir.'],['Mettez à jour','Votre appareil, puis lancez un antivirus.'],['Signalez','Transférez le SMS au 33700, puis supprimez-le.']]],
+soft:['J\'ai installé un logiciel',[['Coupez internet','Wifi et câble, sur cet appareil.'],['Appelez votre banque','Depuis un autre téléphone. Changez aussi vos mots de passe.'],['Désinstallez','Et faites vérifier l\'appareil.'],['Faites-vous aider','17Cyber répond en ligne, 24h/24.',['Ouvrir 17Cyber','https://17cyber.gouv.fr']],['Portez plainte','Avec toutes les preuves.']]],
+wa:['Mon WhatsApp est piraté',[['Chassez l\'intrus','WhatsApp, Réglages, « Appareils connectés ». Déconnectez tout ce que vous ne reconnaissez pas.'],['Verrouillez','Réglages, Compte, « Vérification en deux étapes ». Choisissez un code à vous.'],['Prévenez vos proches','Tout de suite, par SMS. L\'escroc leur écrit en ce moment, peut-être avec votre voix.',['Copier le message d\'alerte','copy']],['Faites-vous aider','Compte perdu ou argent envoyé ? 17Cyber répond en ligne, 24h/24.',['Ouvrir 17Cyber','https://17cyber.gouv.fr']]]],
+black:['On me fait du chantage',[['Ne payez pas','Ne répondez plus. Payer ne l\'arrête pas.'],['Parlez-en','Le 3018 est gratuit et anonyme, tous les jours de 9h à 23h. Pour tous : 116 006.',['Appeler le 3018','tel:3018']],['Gardez les preuves','Captures datées du profil, des messages, du numéro.'],['Faites retirer','Signalez le compte à la plateforme.'],['Portez plainte','Vous avez payé ? Appelez aussi votre banque.']]]};
 // Jeu : [canal, qui, message, arnaque ?, explication, indice tiré du message]
 const G=[
 ["Appel", "Un homme dit être de votre banque", "Un achat de 890 € est en cours. Pour le bloquer, lisez-moi le code que vous venez de recevoir par SMS.", 1, "Ce code sert à payer, pas à bloquer. Votre banque ne le demande jamais.", "lisez-moi le code"],
@@ -316,11 +240,9 @@ const G=[
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const draw=(old=[])=>{const n=3+Math.floor(Math.random()*3),pick=(v,k)=>{const l=mix(G.map((_,i)=>i).filter(i=>G[i][3]==v));return [...l.filter(i=>!old.includes(i)),...l.filter(i=>old.includes(i))].slice(0,k)};
  const all=[...pick(1,n),...pick(0,8-n)];let o;do o=mix(all);while(o.filter((x,i)=>i&&G[x][3]!=G[o[i-1]][3]).length>5);return o};
-const COL=['#fff','#ff8f7e','#7cc8ff','#ffa3d6','#6ff0ae','#ffb066'];
 function face(m){const o=m=='alarm',l=m=='doubt',e=o?35:31;return `<svg class="face" viewBox="0 0 200 200" aria-hidden="true"><g class="bob"><path d="M100 6c58 0 92 38 92 96 0 56-34 92-92 92S8 158 8 102C8 44 42 6 100 6z" fill="#14120f"/><g class="eyes"><circle cx="65" cy="88" r="${e}" fill="#fff"/><circle cx="135" cy="88" r="${e}" fill="#fff"/><g class="pu"><circle cx="65" cy="88" r="${o?9:15}" fill="#14120f"/><circle cx="135" cy="88" r="${o?9:15}" fill="#14120f"/></g>${l?'<path d="M28 50h74v34l-74-6zM98 50h74v22l-74 14z" fill="#14120f"/>':''}</g>${o?'<ellipse cx="100" cy="153" rx="15" ry="19" fill="#ff6a55"/>':m=='calm'?'<path d="M80 150h40" stroke="#fff" stroke-width="8" stroke-linecap="round"/>':l?'<path d="M76 154c12-9 34-9 46-3" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>':'<path d="M74 144c14 17 38 17 52 0" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>'}</g></svg>`}
-const D={txt:'',ch:{},cat:'Toutes',s:'',sos:'',n:0,ex:-1,g:0,sc:0,a:null,r:[],o:draw()};let st={...D};
-$('f0').innerHTML=face();$('f2').innerHTML=face('doubt');$('f1').innerHTML=face('alarm');
-$('qs').innerHTML=Q.map(q=>`<label for="q-${q[0]}"><input type="checkbox" id="q-${q[0]}">${q[1]}</label>`).join('');
+const D={txt:'',ch:{},s:'',sos:'',n:0,ex:-1,g:0,sc:0,a:null,r:[],o:draw()};let st={...D};
+$('f0').innerHTML=face();
 const scan=()=>{const t=norm(st.txt);Q.forEach(q=>st.ch[q[0]]=q[4].test(t));
  // toutes les adresses citées sont les vraies : le lien seul ne compte pas contre le message
  const h=hosts(t);if(h.length&&h.every(x=>OK.some(d=>under(x,d)))&&!/clique|qr ?code/.test(t))st.ch.link=st.ch.org=st.ch.dom=false};
@@ -330,53 +252,38 @@ const verdict=()=>{const on=Q.filter(q=>st.ch[q[0]]),g=on.filter(q=>q[2]).length
  let pc=!on.length?0:g?Math.min(97,87+g*3+(on.length-g)*2):Math.min(89,Math.round(100-100*on.reduce((t,q)=>t*(1-W[q[0]]),1)));
  const lvl=pc>74?2:pc?1:0;
  return{on,lvl,pc,t:pc?`risque d'arnaque estimé à ${pc} %`:'peu de signes, mais rien n\'est garanti'}};
-function check(){const {on,lvl,pc}=verdict(),x=norm(st.txt),none=!on.length&&!st.txt.trim();
- Q.forEach(q=>$('q-'+q[0]).checked=!!st.ch[q[0]]);document.body.dataset.l=none?'':lvl;
- $('exn').hidden=!EX.includes(st.txt);const exm=EX.includes(st.txt);$('last').hidden=none||exm;$('demo').hidden=!$('last').hidden;$('clear').hidden=none;$('edit').hidden=$('more').hidden=exm;$('tl').hidden=none;
- if(none){$('low').hidden=true;$('edit').open=true;$('res').innerHTML='<h1>Collez ici.</h1>';return}
+function check(){const {on,lvl,pc}=verdict(),x=norm(st.txt),none=!st.txt.trim(),exm=EX.includes(st.txt);
+ $('last').hidden=none||exm;$('demo').hidden=!$('last').hidden;
+ if(none){$('res').innerHTML='<p class="bloc">Aucun message pour l\'instant.</p><a class="btn k mt" href="#coller">Coller un message</a>';return}
  let best=-1,b=0;S.forEach((s,i)=>{const k=s[7].split(' ').filter(w=>new RegExp('\\b'+w+'\\b').test(x)).length;if(k>b){b=k;best=i}});
- $('res').innerHTML=(exm?`<div class="exm"><small>Exemple de message</small>${st.txt}</div>`:'')+`<div class="vd"><div class="sm a${lvl}">${face(['calm','doubt','alarm'][lvl])}</div>${pc?`<h1 class="pc">${pc} %<small>de risque</small></h1>`:`<h1>Rien repéré.</h1>`}</div>${pc?`<div class="bar" aria-hidden="true"><i style="width:${pc}%"></i></div>`:''}<p class="big">${['Mais rien n\'est garanti. Un doute ? Appelez un numéro que vous connaissez déjà.','Ne faites rien. Appelez d\'abord un numéro que vous connaissez.','Ne cliquez pas, ne payez pas. Appelez un numéro que vous connaissez.'][lvl]}</p>`+
- (on.length?`<p class="why">Ce qui m'alerte :</p><ul class="chips">${[...on].sort((p,q)=>(q[2]||W[q[0]])-(p[2]||W[p[0]])).slice(0,4).map(q=>`<li>${SH[q[0]]}</li>`).join('')}</ul>`:'')+
- (exm?`<a class="btn k wide" href="#verifier">À vous d'essayer</a>`:`<button class="k wide" id="copy">Demander à un proche</button>`)+`<div class="row three">${lvl&&b?`<a class="btn" href="#arnaques" data-s="${best}">Voir ce piège</a>`:''}<a class="btn" href="#secours">J'ai déjà payé</a></div>`}
+ const q=document.createElement('q');q.className='lu';q.textContent=st.txt;
+ $('res').innerHTML=`<p class="note" style="margin-bottom:4px"><b>${exm?'Exemple de message':'Votre message'}</b></p><div class="dit">${q.outerHTML}</div><div class="avis mt l${lvl}"><div class="h">${face(['calm','doubt','alarm'][lvl])}<div><h2>${['Rien repéré','Méfiance','Danger'][lvl]}</h2>${pc?`<b>${pc} % de risque</b>`:'<b>Mais rien n\'est garanti</b>'}</div></div>${pc?`<div class="bar" aria-hidden="true"><i style="width:${pc}%"></i></div>`:''}<p>${['Un doute ? Appelez un numéro que vous connaissez déjà.','Ne faites rien. Appelez d\'abord un numéro que vous connaissez.','Ne cliquez pas, ne payez pas. Appelez un numéro que vous connaissez.'][lvl]}</p></div>`+
+ (on.length?`<section><h2>Pourquoi ?</h2><ul class="pq">${[...on].sort((p,q)=>(q[2]||W[q[0]])-(p[2]||W[p[0]])).slice(0,3).map(q=>`<li>${q[3]}</li>`).join('')}</ul></section>`:'')+
+ (exm?`<a class="btn k mt" href="#verifier">Vérifier mon message</a>`:`<button class="btn k mt" id="copy">Demander l'avis d'un proche</button>`)+`<div class="deux">${exm?(lvl&&b?`<a class="btn" href="#arnaques" data-s="${best}">Voir cette arnaque</a>`:''):`<a class="btn" href="#coller">Corriger le texte</a>`}<a class="btn" href="#secours">J'ai déjà payé</a></div><p class="note mt">C'est une estimation, pas une certitude. Rien n'est envoyé.</p>`}
 // Fiches détaillées (dossier arnaques/), par titre de carte
 const FICHE={'La voix clonée':'voix-clonee-ia','Le vote de la petite danseuse':'vote-whatsapp-pirate','Le vrai ami piraté':'vote-whatsapp-pirate','Le faux conseiller bancaire':'faux-conseiller-bancaire','La banque sur WhatsApp':'faux-conseiller-bancaire','Le faux colis':'faux-colis','La fausse amende':'fausse-amende','Le faux message d\'administration':'fausse-carte-vitale-cpf','Le faux acheteur':'faux-acheteur-vinted-leboncoin','Le placement miracle':'faux-placement-crypto','L\'arnaque amoureuse':'arnaque-sentimentale','Le chantage aux images':'chantage-webcam','Le faux support informatique':'faux-support-informatique','« Maman, j\'ai changé de numéro »':'maman-nouveau-numero'};
-const cats=['Toutes',...new Set(S.map(s=>s[0]))];
-function list(to){$('cats').innerHTML=cats.map(c=>`<button data-c="${c}" aria-pressed="${c==st.cat}">${c}</button>`).join('');
- const w=norm(st.s).split(/\s+/).filter(Boolean),r=S.map((s,i)=>[s,i]).filter(([s])=>(st.cat=='Toutes'||s[0]==st.cat)&&w.every(x=>norm(s.join(' ')).includes(x)));
- $('list').innerHTML=r.map(([s,i])=>`<article class="card" id="s${i}" style="background:${COL[i%6]}"><h2>${s[1]}</h2><div><p class="b" style="background:#14120f;color:#fff">${s[3]}</p></div><div hidden><p>${FICHE[s[1]]?`<a href="arnaques/${FICHE[s[1]]}/" style="float:right;padding:8px 0;margin:-8px 0;font-weight:700">En savoir plus →</a>`:''}<b>Il veut</b><br>${s[5]}.</p><p style="margin-top:12px"><b>Vous faites</b><br>${s[6]}</p></div><button class="k" data-f>Où est le piège ?</button></article>`).join('')||'<article class="card" style="background:#fff"><h2>Pas de carte pour ça.</h2><p>Ça ne veut pas dire que c\'est sûr. Montrez-moi le message.</p><a class="btn k" href="#verifier">Vérifier</a></article>';
- $('list').scrollLeft=0;if(to!=null)setTimeout(()=>{const c=$('s'+to);c.scrollIntoView({inline:'center',block:'nearest'});c.querySelector('[data-f]').click()},80);setTimeout(pos,150)}
-const cards=()=>[...$('list').children],cur=()=>{const l=$('list'),m=l.getBoundingClientRect().left+l.clientWidth/2;let b=0,d=1e9;cards().forEach((c,i)=>{const r=c.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-m);if(q<d){d=q;b=i}});return b};
-const pos=()=>{$('count').textContent=cards().length&&cards()[0].id?`${cur()+1} / ${cards().length}`:''};
-const go=n=>{const c=cards(),t=c[Math.max(0,Math.min(c.length-1,cur()+n))];t?.scrollIntoView({inline:'center',block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('list').onscroll=pos;$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('list').onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();go(n)}};
-$('list').onclick=e=>{const f=e.target.closest('[data-f]');if(!f)return;const [,a,b]=f.closest('.card').children;a.hidden=!a.hidden;b.hidden=!a.hidden;f.textContent=a.hidden?'Revoir le message':'Où est le piège ?'};
-function sos(){const h=H[st.sos];$('pick').hidden=!!h;$('sos').innerHTML=Object.keys(H).map(k=>`<button data-h="${k}">${H[k][0]}</button>`).join('');
- if(!h)return $('steps').innerHTML='';const n=Math.min(st.n,h[1].length-1),[t,d,b]=h[1][n],end=n==h[1].length-1;
- $('steps').innerHTML=`<div class="dots" aria-hidden="true">${h[1].map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><p><b>${n+1} sur ${h[1].length}</b> · ${h[0]}</p><div class="step"><h2>${t}</h2><p>${d}</p>${b&&b[1]=='copy'?`<button style="background:#7cc8ff;margin-top:auto" data-cp>${b[0]}</button>`:b?`<a class="btn" style="background:#7cc8ff" href="${b[1]}"${b[1][0]=='h'?' target="_blank" rel="noopener"':''}>${b[0]}</a>`:''}</div><div class="row"><button data-n="-1">Retour</button><button class="k" style="flex:1" data-n="1">${end?'Terminé':'Suite'}</button></div>`}
-$('steps').onclick=async e=>{if('cp'in e.target.dataset){const m='Mon WhatsApp a été piraté. Si je vous demande de l\'argent, même avec ma voix, ce n\'est pas moi. N\'envoyez rien, ne cliquez sur rien. Appelez-moi en cas de doute.';try{await navigator.clipboard.writeText(m);e.target.textContent='Copié ! Collez-le dans vos SMS'}catch{const p=document.createElement('p');p.style.cssText='font-weight:700;user-select:text';p.textContent=m;e.target.replaceWith(p)}return}const n=+e.target.dataset.n;if(!n)return;st.n+=n;if(st.n<0||st.n>=H[st.sos][1].length){st.sos='';st.n=0}sos();scrollTo(0,0)};
-$('sos').onclick=e=>{const h=e.target.dataset.h;if(h){st.sos=h;st.n=0;sos();scrollTo(0,0)}};
-const pop=()=>'<div class="pop" aria-hidden="true">'+Array.from({length:16},(_,i)=>{const a=i/16*6.283,d=130+i%3*35;return `<i style="--a:${Math.round(Math.cos(a)*d)}px;--b:${Math.round(Math.sin(a)*d)}px;background:${['#ff6a55','#ffd23b','#7cc8ff','#ffa3d6'][i%4]}"></i>`}).join('')+'</div>';
-function game(){const L=st.o.length,q=G[st.o[st.g]],ok=q&&st.a===q[3],ans=q&&st.a!=null;document.body.dataset.r=ans?(ok?'ok':'ko'):'';
- const dots=`<div class="dots g" aria-hidden="true">${st.o.map((_,i)=>`<i class="${i<st.r.length?(st.r[i]?'ok':'ko'):i==st.g?'on':''}"></i>`).join('')}</div>`;
- if(!q)return $('game').innerHTML=`${dots}<div class="ans">${st.sc==L?pop():''}<div class="sm">${face(st.sc>5?'':'doubt')}</div><h1>${st.sc} / ${L}</h1><p class="big">${st.sc==L?'Imbattable. Faites jouer vos parents !':st.sc>5?'Bien vu ! Presque rien ne vous échappe.':'Les escrocs sont forts. On rejoue ?'}</p><button class="k wide" data-g="again">Rejouer</button></div>`;
- $('game').innerHTML=dots+(!ans?`<div class="sm">${face('doubt')}</div><h2>Arnaque ou pas ?</h2><div class="mail"><p><b>${q[0]}</b>${q[1]}</p><q>« ${q[2]} »</q></div><div class="duo"><button class="k" data-g="1">Arnaque</button><button data-g="0">Pas une arnaque</button></div>`:
- `<div class="ans">${ok?pop():''}<div class="sm ${ok?'':'a2'}">${face(ok?'':'alarm')}</div><h1>${ok?'Bien vu !':'Raté !'}</h1><b class="truth">${q[3]?'C\'est une arnaque':'C\'est un message normal'}</b><div class="clue"><small>L'indice</small><q>« ${q[5]} »</q><p>${q[4]}</p></div><button class="k wide" data-g="next">${st.g==L-1?'Voir mon score':'Message suivant'}</button></div>`)}
+const cats=[...new Set(S.map(s=>s[0]))],TC={Nouveau:'Les nouvelles',Banque:'Banque',Messages:'SMS et mails',Achats:'Achats et locations',Argent:'Argent et travail',Relations:'Rencontres, dons, chantage',Appareils:'Ordinateur et comptes'};
+function list(to){const w=norm(st.s).split(/\s+/).filter(Boolean),r=S.map((s,i)=>[s,i]).filter(([s])=>w.every(x=>norm(s.join(' ')).includes(x)));
+ $('list').innerHTML=cats.map(c=>{const l=r.filter(([s])=>s[0]==c);return l.length?`<h2>${TC[c]||c}</h2><div class="liste">${l.map(([s,i])=>`<details id="s${i}"><summary><span>${s[1]}<small>${s[2]}</small></span></summary><div><p class="dit">${s[3]}</p><p><b>Ce qu'il veut</b><br>${s[5]}.</p><p><b>Que faire ?</b><br>${s[6]}</p>${FICHE[s[1]]?`<a class="go" href="arnaques/${FICHE[s[1]]}/"><span>Voir la fiche complète</span></a>`:''}</div></details>`).join('')}</div>`:''}).join('')||'<p class="bloc mt">Aucun exemple pour ce mot. Ça ne veut pas dire que c\'est sûr.</p><a class="btn k mt" href="#verifier">Vérifier mon message</a>';
+ if(to!=null)setTimeout(()=>{const c=$('s'+to);if(c){c.open=true;c.scrollIntoView({block:'start'})}},120)}
+function sos(){const h=H[st.sos];$('pick').hidden=!!h;$('sos').innerHTML=Object.keys(H).map(k=>`<button class="go" data-h="${k}"><span>${H[k][0]}</span></button>`).join('');
+ $('steps').innerHTML=!h?'':`<div class="tete"><button class="back" data-back>Autre choix</button><h1>${h[0]}</h1><p>Faites ces gestes dans l'ordre, dès maintenant.</p></div><ol class="et d">${h[1].map(([t,d,b])=>`<li><h3>${t}</h3><p>${d}</p>${b&&b[1]=='copy'?`<button class="btn" data-cp>${b[0]}</button>`:b?`<a class="btn" href="${b[1]}"${b[1][0]=='h'?' target="_blank" rel="noopener"':''}>${b[0]}</a>`:''}</li>`).join('')}</ol>`}
+$('steps').onclick=async e=>{if('cp'in e.target.dataset){const m='Mon WhatsApp a été piraté. Si je vous demande de l\'argent, même avec ma voix, ce n\'est pas moi. N\'envoyez rien, ne cliquez sur rien. Appelez-moi en cas de doute.';try{await navigator.clipboard.writeText(m);e.target.textContent='Copié ! Collez-le dans vos SMS'}catch{const p=document.createElement('p');p.style.cssText='font-weight:700;user-select:text';p.textContent=m;e.target.replaceWith(p)}return}if('back'in e.target.dataset){st.sos='';sos();scrollTo(0,0)}};
+$('sos').onclick=e=>{const h=e.target.closest('[data-h]')?.dataset.h;if(h){st.sos=h;st.n=0;sos();scrollTo(0,0)}};
+function game(){const L=st.o.length,q=G[st.o[st.g]],ok=q&&st.a===q[3],ans=q&&st.a!=null;
+ const dots=`<div class="dots" aria-hidden="true">${st.o.map((_,i)=>`<i class="${i<st.r.length?(st.r[i]?'ok':'ko'):i==st.g?'on':''}"></i>`).join('')}</div>`;
+ if(!q)return $('game').innerHTML=`${dots}<div class="rep mt">${face(st.sc>5?'':'doubt')}<div><h2>${st.sc} bonnes réponses sur ${L}</h2><p>${st.sc==L?'Imbattable. Faites jouer vos parents !':st.sc>5?'Bien vu ! Presque rien ne vous échappe.':'Les escrocs sont forts. On rejoue ?'}</p></div></div><button class="btn k mt" data-g="again">Rejouer</button><a class="btn" style="margin-top:10px" href="#arnaques">Voir les arnaques connues</a>`;
+ const m=`${dots}<p class="note"><b>Message ${st.g+1} sur ${L}</b></p><div class="mail"><p><b>${q[0]}</b> · ${q[1]}</p><q>« ${q[2].replace(/(\d) (?=\d{3})/g,'$1 ')} »</q></div>`;
+ $('game').innerHTML=!ans?`${m}<h2>À votre avis ?</h2><div class="deux"><button class="btn" data-g="1">C'est une arnaque</button><button class="btn" data-g="0">C'est normal</button></div>`:
+ `${m}<div class="rep ${ok?'':'ko'}">${face(ok?'':'alarm')}<div><h2>${ok?'Bonne réponse !':'Mauvaise réponse'}</h2><p>${q[3]?'C\'est une arnaque.':'C\'est un message normal.'}</p></div></div><h2>Pourquoi ?</h2><p>${q[4]}</p><button class="btn k mt" data-g="next">${st.g==L-1?'Voir mon score':'Message suivant'}</button>`}
 $('game').onclick=e=>{const g=e.target.dataset.g;if(!g)return;if(g=='again'){st.o=draw(st.o);st.g=st.sc=0;st.a=null;st.r=[]}else if(g=='next'){st.g++;st.a=null}else{if(st.a!=null)return;st.a=+g;const ok=st.a===G[st.o[st.g]][3];if(ok)st.sc++;st.r=[...st.r,ok]}game();scrollTo(0,0)};
-// Histoire vraie, racontée sans aucun nom : [humeur, titre, image, texte]
-const F=[['','Une amie m\'écrit.','<p class="b">Tu peux voter pour la fille d\'une amie ? Elle danse !</p>','Je la connais. Je clique.'],
-['','Je vote.','<p class="b me">Voilà, j\'ai voté !</p>','Une jolie page, des petites danseuses. Rien de louche.'],
-['doubt','« Pour valider, scannez. »','<svg class="qr" viewBox="0 0 11 11" aria-hidden="true"><path d="M0 0h4v4H0zM7 0h4v4H7zM0 7h4v4H0zM5 0h1v2H5zM5 3h1v3H5zM0 5h2v1H0zM3 5h2v1H3zM7 5h1v2H7zM9 5h2v1H9zM5 7h1v1H5zM7 8h2v1H7zM10 7h1v2h-1zM5 9h1v2H5zM7 10h1v1H7zM9 10h2v1H9z" fill="#14120f"/><path d="M1 1h2v2H1zM8 1h2v2H8zM1 8h2v2H1z" fill="#fff"/><path d="M1.500 1.500h1v1h-1zM8.500 1.500h1v1h-1zM1.500 8.500h1v1h-1z" fill="#14120f"/></svg>','Un QR code, à scanner avec mon WhatsApp. Je scanne.'],
-['alarm','Ils sont entrés.','','Ce QR code a relié mon WhatsApp à leur appareil.'],
-['alarm','Ils ont écrit à tous mes contacts.','<p class="b me">J\'ai un problème de dents, il me faut de l\'argent…</p>','À ma place. Parfois même avec ma voix.'],
-['','À retenir.','<p class="big">Un vote ne demande jamais WhatsApp.</p>','Un QR code scanné avec WhatsApp, c\'est donner la clé.']];let hi=0;
-function hist(){const [m,t,h,d]=F[hi],end=hi==F.length-1;$('hist').innerHTML=`<div class="dots" aria-hidden="true">${F.map((_,i)=>`<i class="${i<=hi?'on':''}"></i>`).join('')}</div><p><b>Histoire vraie</b></p><div class="sm ${m=='alarm'?'a2':''}">${face(m)}</div><h1 class="ht">${t}</h1>${h}<p class="big">${d}</p>${end?'<a class="btn wide" href="#secours" data-wa>Ça m\'est arrivé aussi</a>':''}<div class="row">${hi?'<button data-i="-1">Retour</button>':''}${end?'<a class="btn k" style="flex:1" href="#jeu">Je m\'entraîne</a>':'<button class="k" style="flex:1" data-i="1">Et après ?</button>'}</div>`}
-$('hist').onclick=e=>{const i=+e.target.dataset.i;if(i){hi+=i;hist();scrollTo(0,0)}if('wa'in e.target.dataset)setTimeout(()=>{st.sos='wa';st.n=0;sos()},60)};
-const V=['verifier','bienvenue','apprendre','resultat','appel','donnees','secours','arnaques','jeu','voix','histoire'];let view='';
-function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];if(h=='secours'&&view&&view!=h){st.sos='';st.n=0;sos()}if(h=='resultat'&&view!=h)$('edit').open=!st.txt.trim();view=h;document.body.dataset.v=h;V.forEach(v=>$('v-'+v).hidden=v!=h);if(h!=V[0]&&$('bar').hidden)say('');if(window.CNT){if(['jeu','arnaques','voix','histoire','donnees'].includes(h))CNT.add(['e_'+h]);}if(h=='arnaques')pos();if(h=='histoire'){hi=0;hist()}scrollTo(0,0)}
+$('v-histoire').onclick=e=>{if('wa'in e.target.dataset)setTimeout(()=>{st.sos='wa';sos()},60)};
+const V=['verifier','bienvenue','coller','apprendre','resultat','appel','donnees','secours','arnaques','jeu','voix','histoire'];let view='';
+function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];if(h=='secours'&&view&&view!=h){st.sos='';sos()}if(h=='donnees'&&view!=h){const a=view=='appel';$('rdon').href=a?'#appel':'#apprendre';$('rdon').textContent=a?'On m\'appelle':'Apprendre'}view=h;document.body.dataset.v=h;V.forEach(v=>$('v-'+v).hidden=v!=h);if(h!=V[0]&&$('bar').hidden)say('');if(window.CNT){if(['jeu','arnaques','voix','histoire','donnees'].includes(h))CNT.add(['e_'+h]);}scrollTo(0,0)}
 addEventListener('hashchange',route);
 // Message vocal : lu par la voix du téléphone. Sans voix disponible, les barres et le texte s'animent quand même.
 const synth=window.speechSynthesis;let tick=0,utt=null;
-function hush(){clearInterval(tick);tick=0;if(utt){utt.onend=utt.onerror=null;utt=null;synth?.cancel()}$('play').classList.remove('on');$('said').classList.remove('on');$('play').setAttribute('aria-label','Écouter le message vocal');$('sec').textContent='Écouter'}
+function hush(){clearInterval(tick);tick=0;if(utt){utt.onend=utt.onerror=null;utt=null;synth?.cancel()}$('play').classList.remove('on');$('said').classList.remove('on');$('play').setAttribute('aria-label','Écouter un exemple de message vocal');$('sec').textContent='Écouter'}
 $('play').onclick=()=>{if(tick)return hush();const t0=Date.now();let spoke=false;$('play').classList.add('on');$('said').classList.add('on');$('play').setAttribute('aria-label','Arrêter');$('sec').textContent='0:00';
  tick=setInterval(()=>{const n=Math.floor((Date.now()-t0)/1000);$('sec').textContent='0:'+String(n).padStart(2,'0');if(n>=(spoke?15:7))hush()},200);
  try{utt=new SpeechSynthesisUtterance("Papa, j'ai eu un accident, il me faut de l'argent.");utt.lang='fr-FR';const v=synth.getVoices().find(v=>/^fr/i.test(v.lang));if(v)utt.voice=v;utt.rate=.95;utt.onstart=()=>spoke=true;utt.onend=()=>hush();utt.onerror=()=>{utt=null};synth.cancel();synth.speak(utt)}catch{utt=null}};
@@ -384,22 +291,20 @@ addEventListener('hashchange',()=>tick&&hush());
 // Ajuste la taille à l'écran : agrandit sur tablette, réduit (jusqu'à 80 %) si ça dépasse. Au-delà, on garde une taille lisible et on défile.
 const setZ=z=>document.documentElement.style.setProperty('--z',z);
 function fit(){const m=$('v-'+view);if(!m||m.querySelector('details[open]')||/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName)&&document.activeElement.type!='file')return;
- const w=innerWidth,h=innerHeight,over=()=>document.body.getBoundingClientRect().height>h;let hi=Math.max(1,Math.min(1.35,w/600,h/760));setZ(hi);
- if(view=='voix'||view=='donnees'||!over())return;
+ const w=innerWidth,h=innerHeight,over=()=>document.body.getBoundingClientRect().height>h;let hi=Math.max(1,w>899?Math.min(1.35,w/860,h/560):Math.min(1.35,w/600,h/760));setZ(hi);
+ if(['voix','donnees','arnaques','histoire'].includes(view)){setZ(Math.max(1,Math.min(1.15,w/600)));return}if(!over())return;
  let lo=.8;setZ(lo);if(over())return setZ(1);
  for(let i=0;i<6;i++){const z=(lo+hi)/2;setZ(z);over()?hi=z:lo=z}setZ(lo)}
 new MutationObserver(fit).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open']});
 addEventListener('resize',fit);document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',fit);
-$('v-voix').onclick=e=>{const d=e.target.dataset;if('wa'in d)setTimeout(()=>{st.sos='wa';st.n=0;sos()},60);if('new'in d){st.cat='Nouveau';st.s=$('search').value='';list()}};
 addEventListener('pointermove',e=>{const r=document.documentElement.style;r.setProperty('--x',(e.clientX/innerWidth*2-1).toFixed(2));r.setProperty('--y',(e.clientY/innerHeight*2-1).toFixed(2))},{passive:true});
 const setT=t=>{st.txt=t;$('txt').value=t;$('low').hidden=true;scan();check()};
-$('txt').oninput=e=>{st.txt=e.target.value;scan();check()};
+$('txt').oninput=e=>{st.txt=e.target.value;$('vide').textContent='';scan();check()};
+$('ok').onclick=()=>{if(st.txt.trim())location.hash='resultat';else{$('vide').textContent='Collez d\'abord un message dans la case.';$('txt').focus()}};
 $('paste').onclick=()=>{job++;say('');setT('');setTimeout(()=>$('txt').focus(),60)};
-$('clear').onclick=()=>{job++;say('');setT('');scrollTo(0,0);$('txt').focus()};
 // La fenêtre Agent Estimation ne s'affiche jamais sur un avis, un appel, « J'ai payé », ni pendant une lecture
 window.aePubCan=()=>['verifier','apprendre','jeu','arnaques'].includes(view)&&$('bar').hidden;
-$('demo').onclick=()=>{job++;say('');setT(EX[0]);st.ex=0;$('edit').open=false};
-$('ex').onclick=()=>{job++;say('');st.ex=(st.ex+1)%EX.length;setT(EX[st.ex]);$('edit').open=false;scrollTo(0,0)};
+$('demo').onclick=()=>{job++;say('');st.ex=(st.ex+1)%EX.length;setT(EX[st.ex])};
 // Lecture des captures : Tesseract tourne dans le navigateur, l'image ne quitte pas l'appareil.
 let job=0,worker=null,onp=()=>{};
 const say=(t,p)=>{$('ocr').textContent=t;$('ocr').hidden=!t;$('bar').hidden=p==null;$('bar').value=p||0;$('ring').style.setProperty('--p',p||0);$('ring').classList.toggle('busy',p!=null);$('go').textContent=p==null?'Choisir une capture d\'écran':Math.round(p*100)+' %';$('img').disabled=p!=null};
@@ -426,24 +331,19 @@ async function read(files){files=[...files].filter(f=>f.type.startsWith('image/'
    const {data}=await limit(w.recognize(c),120000);const x=data.text.replace(/\n{2,}/g,'\n').trim();if(x){out.push(x);conf=Math.min(conf,data.confidence)}}
   if(me!=job)return;
   if(norm(out.join('')).replace(/[^a-z]/g,'').length<6)return setT(''),say('Je n\'ai pas trouvé de texte lisible. Essayez une capture plus nette, ou recopiez le message.');
-  setT(out.join('\n\n'));say('Lecture terminée.');$('low').hidden=conf>=70;if(!$('v-verifier').hidden)location.hash='resultat'
+  setT(out.join('\n\n'));say('Lecture terminée.');$('low').hidden=conf>=70;if(!$('v-verifier').hidden)location.hash=conf>=70?'resultat':'coller'
  }catch(e){if(step=='engine'&&worker){const w=worker;worker=null;w.then(x=>x.terminate()).catch(()=>{})}
   if(me==job)setT(''),say(step=='open'?'Impossible d\'ouvrir cette image. Essayez une capture au format PNG ou JPEG.':'La lecture n\'a pas fonctionné sur cet appareil. Vous pouvez coller le message à la place.')}}
 $('img').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)read(f)};
 addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if($('v-verifier').hidden)return;if(f.length){e.preventDefault();read(f)}else{const t=e.clipboardData?.getData('text');if(t?.trim()){e.preventDefault();setT(t);location.hash='resultat'}}});
 addEventListener('dragover',e=>{e.preventDefault();$('v-verifier').classList.add('drop')});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('v-verifier').classList.remove('drop')});
 addEventListener('drop',e=>{$('v-verifier').classList.remove('drop');if(e.dataTransfer.files.length){e.preventDefault();if(!$('v-verifier').hidden)read(e.dataTransfer.files)}});
-$('qs').onchange=e=>{st.ch[e.target.id.slice(2)]=e.target.checked;check()};
-$('res').onclick=async e=>{const a=e.target.closest('[data-s]');if(a){st.cat='Toutes';st.s=$('search').value='';setTimeout(()=>list(+a.dataset.s),30)}
- if(e.target.id=='copy'){const {on,t}=verdict();try{await navigator.clipboard.writeText(`J'ai reçu ceci, tu en penses quoi ?\n\n${st.txt||'(appel téléphonique)'}\n\nAvis de l'app : ${t}.\n${on.map(q=>'- '+q[3]).join('\n')}`);e.target.textContent='Copié ! Collez-le dans un message'}catch{e.target.textContent='Copie refusée'}}};
-$('cats').onclick=e=>{const c=e.target.dataset.c;if(c){st.cat=c;list()}};
+$('res').onclick=async e=>{const a=e.target.closest('[data-s]');if(a){st.s=$('search').value='';setTimeout(()=>list(+a.dataset.s),30)}
+ if(e.target.id=='copy'){const {on,t}=verdict();try{await navigator.clipboard.writeText(`J'ai reçu ceci, tu en penses quoi ?\n\n${st.txt}\n\nAvis de l'app : ${t}.\n${on.map(q=>'- '+q[3]).join('\n')}`);e.target.textContent='Copié ! Collez-le dans un message'}catch{e.target.textContent='Copie refusée'}}};
 $('search').oninput=e=>{st.s=e.target.value;list()};
-// Présentation : à la première ouverture seulement, puis par le bouton « ? » de l'accueil
-let vu=null;try{vu=localStorage.getItem('vu');localStorage.setItem('vu','1')}catch{}
-if(!location.hash&&!vu)history.replaceState(null,'','#bienvenue');
 const start=d=>{if(d&&d.ch){st={...D,...d};if(!d.o)st.g=st.sc=0,st.a=null,st.r=[]}$('txt').value=st.txt;$('search').value=st.s;check();list();sos();game();route()};
 if(location.hash=='#moi'&&window.CNT){CNT.moi();history.replaceState(null,'',location.pathname+'#verifier')}
-start();window.CNT&&CNT.visit();
+say('');start();window.CNT&&CNT.visit();
 // Une vérification = +1, sans le message ni le résultat
 let cpt='';addEventListener('hashchange',()=>{verif()});addEventListener('pagehide',()=>verif());function verif(){if(!st.txt.trim()||EX.includes(st.txt)||st.txt==cpt)return;cpt=st.txt;window.CNT&&CNT.add(['k'])}
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
