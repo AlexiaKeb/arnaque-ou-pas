@@ -103,7 +103,7 @@ def riche(s):
 def visage(peur):
     y=35 if peur else 31;p=9 if peur else 15
     b='<ellipse cx="100" cy="153" rx="15" ry="19" fill="#fff"/>' if peur else '<path d="M74 144c14 17 38 17 52 0" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>'
-    return f'<svg class="face" viewBox="0 0 200 200" aria-hidden="true"><g class="bob"><path d="M100 6c58 0 92 38 92 96 0 56-34 92-92 92S8 158 8 102C8 44 42 6 100 6z" fill="#14120f"/><g class="eyes"><circle cx="65" cy="88" r="{y}" fill="#fff"/><circle cx="135" cy="88" r="{y}" fill="#fff"/><circle cx="65" cy="88" r="{p}" fill="#14120f"/><circle cx="135" cy="88" r="{p}" fill="#14120f"/></g>{b}</g></svg>'
+    return f'<svg class="face" viewBox="0 0 200 200" aria-hidden="true"><g class="bob"><path d="M100 6c58 0 92 38 92 96 0 56-34 92-92 92S8 158 8 102C8 44 42 6 100 6z" fill="#0d1512"/><g class="eyes"><circle cx="65" cy="88" r="{y}" fill="#fff"/><circle cx="135" cy="88" r="{y}" fill="#fff"/><circle cx="65" cy="88" r="{p}" fill="#0d1512"/><circle cx="135" cy="88" r="{p}" fill="#0d1512"/></g>{b}</g></svg>'
 def tete(t,d,chemin,ld,up):
     u=U+chemin
     return f'''<!DOCTYPE html>
@@ -111,13 +111,13 @@ def tete(t,d,chemin,ld,up):
 <title>{A(t)}</title><meta name="description" content="{A(d)}">{ROBOTS}
 <link rel="canonical" href="{u}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Arnaque ou pas ?"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="{u}"><meta property="og:title" content="{A(t)}"><meta property="og:description" content="{A(d)}"><meta property="og:image" content="{U}og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#6ff0ae"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="icon" href="{up}favicon.ico" sizes="any"><link rel="icon" href="{up}logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<meta name="theme-color" content="#4df0a4"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="icon" href="{up}favicon.ico" sizes="any"><link rel="icon" href="{up}logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}pages.css"><link rel="stylesheet" href="{up}arnaques/fiches.css"><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('</','<\\/')}</script>
 <script>/* Appli installée : on reste dans la même fenêtre */
 if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)addEventListener('click',e=>{{const a=e.target.closest('a.btn[target]');if(a)a.removeAttribute('target')}},true)</script></head><body class="fiche">'''
 nav=lambda up:f'<nav class="w"><a class="brand" href="{up}presentation/"><img src="{up}logo.svg" alt="" width="42" height="42">Arnaque ou pas{N}?</a><a class="btn small" href="{up}" target="_blank" rel="noopener">Ouvrir l\'appli</a></nav>'
-def pied(up):return f'''<footer class="w">© 2026 Arnaque ou pas{N}?<br><a href="{up}arnaques/">Toutes les arnaques</a><a href="{up}presentation/">Présentation</a><a href="{up}mentions-legales/">Mentions légales</a><a href="{up}confidentialite/">Confidentialité</a><a href="{up}cgu/">CGU</a><a href="mailto:contact@chacunsapart-app.fr?subject=ARNAQUE%20OU%20PAS%20-%20Message">Contact</a></footer>
-<script src="{up}config.js"></script><script src="{up}compte.js"></script><script>CNT.add(['e_fiches'])</script></body></html>
+def pied(up):return f'''<footer class="w">© 2026 Arnaque ou pas{N}?<br><a href="{up}arnaques/">Les arnaques courantes</a><a href="{up}presentation/">Présentation</a><a href="{up}mentions-legales/">Mentions légales</a><a href="{up}confidentialite/">Confidentialité</a><a href="{up}cgu/">CGU</a><a href="mailto:contact@chacunsapart-app.fr?subject=ARNAQUE%20OU%20PAS%20-%20Message">Contact</a></footer>
+<script src="{up}orbe.js"></script><script src="{up}config.js"></script><script src="{up}compte.js"></script><script>CNT.add(['e_fiches'])</script></body></html>
 '''
 def fil(nom=None,chemin=''):
     l=[('Arnaque ou pas ?',U),('Les arnaques',U+'arnaques/')]+([(nom,U+chemin)] if nom else [])
@@ -137,13 +137,13 @@ for s,court,t,d,h1,canal,msg,signes,ref,(dt,de),faq,vois in F:
     p=tete(t,d,c,ld,up)+f'''<header>{nav(up)}<div class="w haut"><div><h1>{E(h1)}</h1><div class="msg"><small>{E(canal)}</small><p>{E(msg)}</p></div></div>{visage(1)}</div></header>
 <main><section><div class="w"><h2>3 signes</h2><ul class="signes">{''.join(f'<li>{E(x)}</li>' for x in signes)}</ul></div></section>
 <section class="vert"><div class="w"><h2>Quoi faire{N}?</h2>{etapes(ref)}<div class="c"><a class="btn" href="{up}" target="_blank" rel="noopener">Vérifier mon message</a></div></div></section>
-<section><div class="w"><div class="trop"><h2>{E(dt)}</h2>{etapes(de)}<div class="c"><a class="btn" href="{up}#secours" target="_blank" rel="noopener">M'aider pas à pas</a></div></div></div></section>
+<section><div class="w"><div class="trop"><h2>{E(dt)}</h2>{etapes(de)}<div class="c"><a class="btn" href="{up}#{'whatsapp' if s=='vote-whatsapp-pirate' else 'secours'}" target="_blank" rel="noopener">{"Mon WhatsApp est piraté" if s=='vote-whatsapp-pirate' else "J'ai payé ou donné un code"}</a></div></div></div></section>
 <section class="q"><div class="w faq"><h2>Vos questions</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{riche(a)}</p></details>' for q,a in faq)}</div></section>
 <section class="q"><div class="w"><h2>À voir aussi</h2><div class="liens">{''.join(carte(v,up) for v in vois)}</div></div></section></main>
 '''+pied(up)
     (R/c).mkdir(parents=True,exist_ok=True);(R/c/'index.html').write_text(p)
 t,d="Les arnaques du moment : les reconnaître et réagir","Faux colis, faux conseiller bancaire, voix copiée, vote WhatsApp… Les arnaques les plus courantes, leurs signes, et quoi faire. Gratuit."
-up='../';p=tete(t,d,'arnaques/',[fil(),{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":fr(f[1]),"url":f'{U}arnaques/{f[0]}/'} for i,f in enumerate(F)]}],up)+f'''<header class="ok">{nav(up)}<div class="w haut"><div><h1>Ça vous rappelle quelque chose{N}?</h1><p class="lead">Touchez l'arnaque qui ressemble à la vôtre.</p></div>{visage(0)}</div></header>
+up='../';p=tete(t,d,'arnaques/',[fil(),{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":fr(f[1]),"url":f'{U}arnaques/{f[0]}/'} for i,f in enumerate(F)]}],up)+f'''<header class="ok">{nav(up)}<div class="w haut"><div><h1>Les arnaques courantes</h1><p class="lead">Touchez celle qui ressemble à la vôtre.</p></div>{visage(0)}</div></header>
 <main><section><div class="w"><div class="liens">{''.join(carte(f[0],up) for f in F)}</div><div class="c"><p class="lead">Vous ne la trouvez pas{N}?</p><a class="btn" href="../" target="_blank" rel="noopener">Vérifier mon message</a></div></div></section></main>
 '''+pied(up)
 (R/'arnaques/index.html').write_text(p)
